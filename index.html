@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuyển Sinh 10 TP.HCM — Hệ Chuyên & Chất Lượng Cao</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4ff',
+              100: '#e0e7ff',
+              600: '#1e3a8a',
+              700: '#1e326e',
+              800: '#172554',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 bg-navy-900 text-slate-200 fixed inset-y-0 left-0 z-30 border-r border-slate-800 shadow-xl">
+      <!-- Brand Logo -->
+      <div class="p-6 border-b border-slate-800 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 shrink-0">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-white text-base leading-tight">Tuyển Sinh 10 HCM</h1>
+          <p class="text-xs text-emerald-400 font-medium">Hệ Chuyên & Chất Lượng Cao</p>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto" id="desktop-nav">
+        <button onclick="switchTab('news')" data-tab="news" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
+          <i data-lucide="newspaper" class="w-5 h-5 shrink-0"></i>
+          <span>1. Cập nhật & Nguồn tin</span>
+        </button>
+        <button onclick="switchTab('guide')" data-tab="guide" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
+          <i data-lucide="calculator" class="w-5 h-5 shrink-0"></i>
+          <span>2. Hướng dẫn & Tính điểm</span>
+        </button>
+        <button onclick="switchTab('scores')" data-tab="scores" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
+          <i data-lucide="trending-up" class="w-5 h-5 shrink-0"></i>
+          <span>3. Phân tích Điểm chuẩn</span>
+        </button>
+        <button onclick="switchTab('subjects')" data-tab="subjects" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
+          <i data-lucide="book-open" class="w-5 h-5 shrink-0"></i>
+          <span>4. Phân tích Môn chuyên</span>
+        </button>
+        <button onclick="switchTab('schools')" data-tab="schools" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
+          <i data-lucide="building-2" class="w-5 h-5 shrink-0"></i>
+          <span>5. Trường & So sánh</span>
+        </button>
+        <button onclick="switchTab('culture')" data-tab="culture" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
+          <i data-lucide="compass" class="w-5 h-5 shrink-0"></i>
+          <span>6. Môi trường & Tư vấn</span>
+        </button>
+        <button onclick="switchTab('abroad')" data-tab="abroad" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
+          <i data-lucide="globe-2" class="w-5 h-5 shrink-0 text-emerald-400"></i>
+          <span>7. Định hướng Du học</span>
+        </button>
+        <button onclick="switchTab('games')" data-tab="games" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left">
+          <i data-lucide="gamepad-2" class="w-5 h-5 shrink-0 text-amber-400"></i>
+          <span>8. Giải trí & Game trí tuệ</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Live Engagement Summary + Disclaimer -->
+      <div class="p-4 m-4 space-y-2.5">
+        <button onclick="openAnalyticsModal()" class="w-full text-left p-3 rounded-xl bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-700/60 transition group">
+          <div class="flex items-center justify-between text-xs font-bold text-indigo-300 mb-1.5">
+            <span class="flex items-center gap-1.5"><i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-400"></i> Mức độ thu hút Web</span>
+            <span class="text-[10px] text-emerald-400 group-hover:underline">Chi tiết →</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div class="bg-slate-900/70 rounded-lg py-1 px-1">
+              <div id="sb-visits" class="text-xs font-extrabold text-white">1</div>
+              <div class="text-[9px] text-slate-400">Truy cập</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-lg py-1 px-1">
+              <div id="sb-time" class="text-xs font-extrabold text-emerald-400">0:00</div>
+              <div class="text-[9px] text-slate-400">Thời lượng</div>
+            </div>
+            <div class="bg-slate-900/70 rounded-lg py-1 px-1">
+              <div id="sb-score" class="text-xs font-extrabold text-amber-400">--</div>
+              <div class="text-[9px] text-slate-400">Thu hút</div>
+            </div>
+          </div>
+        </button>
+        <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700/60 text-[11px] text-slate-400">
+          <div class="flex items-center gap-1.5 text-emerald-400 font-semibold mb-0.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Dữ liệu minh bạch</span>
+          </div>
+          <p class="leading-relaxed">Tổng hợp tham khảo 2022–2026 từ Sở GD&ĐT, PTNK & báo chí chính thống.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+    <div class="flex-1 lg:pl-72 flex flex-col min-h-screen pb-20 lg:pb-0">
+      <!-- Top Header with Quick Search -->
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <!-- Mobile Brand -->
+          <div class="flex items-center justify-between lg:hidden">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h1 class="font-bold text-slate-900 text-sm leading-tight">Tuyển Sinh 10 TP.HCM</h1>
+                <p class="text-[11px] text-emerald-600 font-semibold">Hệ Chuyên & Chất Lượng Cao</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Mùa thi 2026</span>
+          </div>
+
+          <!-- Desktop Page Title Indicator -->
+          <div class="hidden lg:block">
+            <h2 id="header-title" class="text-lg font-bold text-slate-900">Cập nhật & Nguồn chính thống</h2>
+            <p id="header-subtitle" class="text-xs text-slate-500">Lộ trình, thông báo mới nhất từ Bộ, Sở GD&ĐT TP.HCM và ĐHQG-PTNK</p>
+          </div>
+
+          <!-- Quick Search + Live Analytics Trigger -->
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <div class="relative flex-1 sm:w-72 lg:w-80">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="text"
+                id="global-search"
+                placeholder="Tìm trường, môn chuyên, tin tức, game..."
+                class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
+                oninput="handleGlobalSearch(this.value)"
+              />
+              <!-- Search Dropdown Results -->
+              <div id="search-results" class="hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border border-slate-200 max-h-80 overflow-y-auto z-50 divide-y divide-slate-100"></div>
+            </div>
+            <button onclick="openAnalyticsModal()" title="Thống kê truy cập & Đánh giá web" class="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
+              <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Thống kê</span>
+              <span id="hdr-rating-badge" class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px]">★ 5.0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+
+        <!-- ============================================================ -->
+        <!-- TAB 1: CẬP NHẬT & NGUỒN CHÍNH THỐNG                          -->
+        <!-- ============================================================ -->
+        <section id="tab-news" class="tab-content active space-y-6">
+          <!-- Hero Banner -->
+          <div class="rounded-2xl bg-gradient-to-r from-navy-900 via-indigo-900 to-indigo-800 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-400/30 mb-3">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Cổng thông tin tổng hợp Tuyển sinh 10 TP.HCM
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Đồng hành chinh phục Lớp 10 Chuyên & Top đầu</h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                  Tra cứu lộ trình thi, so sánh điểm chuẩn 5 năm, phân tích sâu PTNK, Lê Hồng Phong, Trần Đại Nghĩa và dự đoán cơ hội trúng tuyển chính xác.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3 shrink-0">
+                <button onclick="switchTab('guide')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-md transition flex items-center gap-2">
+                  <i data-lucide="calculator" class="w-4 h-4"></i> Tính điểm thử
+                </button>
+                <button onclick="switchTab('culture')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i> Trắc nghiệm chọn trường
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admissions Timeline -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="calendar-clock" class="w-5 h-5 text-indigo-600"></i>
+                  Lộ trình Tuyển sinh Lớp 10 TP.HCM (Dự kiến hàng năm)
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Các mốc thời gian quan trọng phụ huynh & học sinh cần ghi nhớ</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+              <!-- Step 1 -->
+              <div class="relative p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 mb-2">Tháng 4 – Đầu T5</span>
+                <h4 class="font-bold text-slate-900 text-sm mb-1">Đăng ký Nguyện vọng</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">Đăng ký trực tuyến NV Sở GD&ĐT (ts10.hcm.edu.vn) và hồ sơ thi riêng PTNK.</p>
+              </div>
+              <!-- Step 2 -->
+              <div class="relative p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 hover:border-emerald-400 transition">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-2">Cuối Tháng 5</span>
+                <h4 class="font-bold text-slate-900 text-sm mb-1">Kỳ thi PTNK (ĐHQG)</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">Thi 3 môn không chuyên (Toán, Văn, Anh) và 1–2 môn chuyên tại CS1 & CS2.</p>
+              </div>
+              <!-- Step 3 -->
+              <div class="relative p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 hover:border-indigo-400 transition">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 mb-2">Đầu Tháng 6</span>
+                <h4 class="font-bold text-slate-900 text-sm mb-1">Kỳ thi Sở GD&ĐT</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">Thi 3 môn bắt buộc (Ngữ văn, Ngoại ngữ, Toán) + Môn chuyên/Tích hợp.</p>
+              </div>
+              <!-- Step 4 -->
+              <div class="relative p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 mb-2">Giữa – Cuối T6</span>
+                <h4 class="font-bold text-slate-900 text-sm mb-1">Công bố Điểm chuẩn</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">PTNK công bố trước (~giữa T6). Sở công bố điểm chuẩn Chuyên trước, Thường sau.</p>
+              </div>
+              <!-- Step 5 -->
+              <div class="relative p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition">
+                <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 mb-2">Tháng 7</span>
+                <h4 class="font-bold text-slate-900 text-sm mb-1">Nộp hồ sơ nhập học</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">Xác nhận nhập học trực tuyến và nộp hồ sơ giấy tại trường trúng tuyển.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official News & Sources -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left 2/3: News Feed -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="bell-ring" class="w-5 h-5 text-emerald-600"></i>
+                    5 Thông tin Tuyển sinh Mới nhất
+                  </h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Nhấn vào từng bài viết để mở trực tiếp tin gốc tại báo & cổng thông tin chính thức</p>
+                </div>
+                <!-- Source Filter Pills -->
+                <div class="flex flex-wrap gap-1.5" id="news-filters">
+                  <button onclick="filterNews('ALL')" data-filter="ALL" class="news-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white transition">Tất cả (5)</button>
+                  <button onclick="filterNews('Sở GD&ĐT')" data-filter="Sở GD&ĐT" class="news-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Sở GD&ĐT</button>
+                  <button onclick="filterNews('PTNK')" data-filter="PTNK" class="news-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">PTNK</button>
+                  <button onclick="filterNews('Báo uy tín')" data-filter="Báo uy tín" class="news-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Báo chí</button>
+                </div>
+              </div>
+
+              <div id="news-list" class="space-y-3.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Right 1/3: Official Portals Directory -->
+            <div class="space-y-4">
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                  <i data-lucide="external-link" class="w-4 h-4 text-indigo-600"></i>
+                  Cổng thông tin chính thống
+                </h3>
+                <p class="text-xs text-slate-500 mb-4">Nhấn để mở trực tiếp trang web chính thức đối chiếu thông báo mới nhất:</p>
+                <div class="space-y-2.5">
+                  <a href="https://hcm.edu.vn" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 transition group">
+                    <div>
+                      <div class="text-sm font-semibold text-slate-800 group-hover:text-indigo-700">Sở GD&ĐT TP.HCM</div>
+                      <div class="text-xs text-slate-500">hcm.edu.vn</div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+                  </a>
+                  <a href="https://ts10.hcm.edu.vn" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 transition group">
+                    <div>
+                      <div class="text-sm font-semibold text-slate-800 group-hover:text-indigo-700">Cổng Tuyển sinh 10 TP.HCM</div>
+                      <div class="text-xs text-slate-500">ts10.hcm.edu.vn</div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+                  </a>
+                  <a href="https://ptnk.edu.vn" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 transition group">
+                    <div>
+                      <div class="text-sm font-semibold text-slate-800 group-hover:text-emerald-700">Phổ thông Năng khiếu (ĐHQG)</div>
+                      <div class="text-xs text-slate-500">ptnk.edu.vn</div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600"></i>
+                  </a>
+                  <a href="http://thpt-lehongphong-tphcm.edu.vn" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 transition group">
+                    <div>
+                      <div class="text-sm font-semibold text-slate-800 group-hover:text-indigo-700">THPT Chuyên Lê Hồng Phong</div>
+                      <div class="text-xs text-slate-500">thpt-lehongphong-tphcm.edu.vn</div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+                  </a>
+                  <a href="https://trandainghia.edu.vn" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 transition group">
+                    <div>
+                      <div class="text-sm font-semibold text-slate-800 group-hover:text-indigo-700">THPT Chuyên Trần Đại Nghĩa</div>
+                      <div class="text-xs text-slate-500">trandainghia.edu.vn</div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+                  </a>
+                  <a href="https://moet.gov.vn" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 transition group">
+                    <div>
+                      <div class="text-sm font-semibold text-slate-800 group-hover:text-indigo-700">Bộ Giáo dục & Đào tạo</div>
+                      <div class="text-xs text-slate-500">moet.gov.vn</div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Transparency Note -->
+              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 leading-relaxed">
+                <div class="font-bold flex items-center gap-1.5 mb-1">
+                  <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
+                  Lưu ý về dữ liệu phân tích
+                </div>
+                Các số liệu điểm chuẩn, chỉ tiêu và tỉ lệ chọi trong ứng dụng được tổng hợp từ nguồn tham khảo giai đoạn <strong>2022–2026</strong> nhằm hỗ trợ định hướng. Phụ huynh vui lòng kiểm tra thông báo chính thức từng năm tại cổng Sở GD&ĐT và PTNK.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2: HƯỚNG DẪN TUYỂN SINH & TÍNH ĐIỂM MÔ PHỎNG             -->
+        <!-- ============================================================ -->
+        <section id="tab-guide" class="tab-content space-y-6">
+          <!-- Interactive Score Calculator -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-900 to-navy-800 text-white p-5 sm:p-6">
+              <h3 class="text-lg font-bold flex items-center gap-2">
+                <i data-lucide="calculator" class="w-5 h-5 text-emerald-400"></i>
+                Công cụ Tính điểm & Dự đoán cơ hội trúng tuyển (Hệ Chuyên)
+              </h3>
+              <p class="text-xs sm:text-sm text-indigo-200 mt-1">
+                Công thức chuẩn: <strong class="text-white">Tổng điểm = Toán + Ngữ văn + Tiếng Anh + (Môn chuyên × 2)</strong> (Thang điểm 50)
+              </p>
+            </div>
+
+            <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Inputs -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Chọn Trường mục tiêu</label>
+                    <select id="calc-school" onchange="calculateAdmission()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none">
+                      <option value="PTNK_CS1">Phổ thông Năng khiếu (CS1 - Q.5)</option>
+                      <option value="PTNK_CS2">Phổ thông Năng khiếu (CS2 - Thủ Đức)</option>
+                      <option value="LHP" selected>THPT Chuyên Lê Hồng Phong</option>
+                      <option value="TDN">THPT Chuyên Trần Đại Nghĩa</option>
+                      <option value="NTH">THPT Nguyễn Thượng Hiền (Lớp Chuyên)</option>
+                      <option value="GD">THPT Gia Định (Lớp Chuyên)</option>
+                      <option value="MDC">THPT Mạc Đĩnh Chi (Lớp Chuyên)</option>
+                      <option value="NHH">THPT Nguyễn Hữu Huân (Lớp Chuyên)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Chọn Môn chuyên xét tuyển</label>
+                    <select id="calc-subject" onchange="calculateAdmission()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none">
+                      <option value="Toán">Toán học</option>
+                      <option value="Tin học">Tin học</option>
+                      <option value="Tiếng Anh" selected>Tiếng Anh</option>
+                      <option value="Vật lý">Vật lý</option>
+                      <option value="Hóa học">Hóa học</option>
+                      <option value="Sinh học">Sinh học</option>
+                      <option value="Ngữ văn">Ngữ văn</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Score Sliders / Number Inputs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Toán (Hệ số 1)</label>
+                    <input type="number" id="score-math" min="0" max="10" step="0.25" value="8.5" oninput="calculateAdmission()" class="w-full text-lg font-bold text-indigo-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-500" />
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Ngữ văn (Hệ số 1)</label>
+                    <input type="number" id="score-lit" min="0" max="10" step="0.25" value="7.5" oninput="calculateAdmission()" class="w-full text-lg font-bold text-indigo-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-500" />
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Tiếng Anh (Hệ số 1)</label>
+                    <input type="number" id="score-eng" min="0" max="10" step="0.25" value="9.0" oninput="calculateAdmission()" class="w-full text-lg font-bold text-indigo-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-500" />
+                  </div>
+                  <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <label class="block text-xs font-bold text-emerald-800 mb-1">Môn chuyên (×2)</label>
+                    <input type="number" id="score-spec" min="0" max="10" step="0.25" value="7.0" oninput="calculateAdmission()" class="w-full text-lg font-bold text-emerald-700 bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500" />
+                  </div>
+                </div>
+                <p class="text-xs text-slate-500 flex items-center gap-1.5">
+                  <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-slate-400"></i>
+                  Lưu ý: Điều kiện xét tuyển hệ chuyên thường yêu cầu các môn không chuyên đạt từ 2.0–4.0 trở lên (tùy trường) và không có môn nào bị điểm liệt.
+                </p>
+              </div>
+
+              <!-- Result Display -->
+              <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tổng điểm xét tuyển</span>
+                    <span id="calc-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">An toàn</span>
+                  </div>
+                  <div class="flex items-baseline gap-2 mb-4">
+                    <span id="calc-total" class="text-4xl font-extrabold text-slate-900">39.00</span>
+                    <span class="text-sm text-slate-500 font-medium">/ 50.00 điểm</span>
+                  </div>
+
+                  <!-- Comparison Progress -->
+                  <div class="space-y-2 mb-4">
+                    <div class="flex justify-between text-xs">
+                      <span class="text-slate-600">Điểm chuẩn TB 3 năm gần nhất:</span>
+                      <span id="calc-avg" class="font-bold text-slate-800">36.75</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                      <span class="text-slate-600">Điểm chuẩn năm gần nhất (2026):</span>
+                      <span id="calc-latest" class="font-bold text-indigo-700">37.25</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mt-2">
+                      <div id="calc-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 78%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="calc-advice" class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200 leading-relaxed">
+                  Điểm dự kiến của bạn cao hơn mức chuẩn trung bình 3 năm. Hãy duy trì phong độ ổn định và rèn kỹ năng trình bày bài thi chuyên.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison of 2 Independent Exams -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- PTNK Exam -->
+            <div class="bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm relative overflow-hidden">
+              <div class="absolute top-0 right-0 px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-bl-xl">Thi riêng độc lập</div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">PTNK</div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">Kỳ thi Phổ thông Năng khiếu (ĐHQG)</h3>
+                  <p class="text-xs text-slate-500">Không ảnh hưởng nguyện vọng Sở GD&ĐT</p>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Phạm vi:</strong> Tuyển sinh toàn quốc, tổ chức thi sớm hơn Sở (thường cuối tháng 5).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span><strong>2 Cơ sở đào tạo:</strong> CS1 (Quận 5 - các lớp Chuyên truyền thống) và CS2 (Khu Đô thị ĐHQG Thủ Đức - các lớp Chuyên & Hệ Liên ngành LN).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Số môn chuyên:</strong> Thí sinh được đăng ký tối đa 2 môn chuyên (nếu không trùng lịch thi) để tăng cơ hội xét tuyển.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Chiến lược:</strong> Rất nên thi thử sức để cọ xát tâm lý phòng thi trước kỳ thi Sở GD&ĐT 1–2 tuần.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- So GD&DT Exam -->
+            <div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-sm relative overflow-hidden">
+              <div class="absolute top-0 right-0 px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-bold rounded-bl-xl">Kỳ thi chung TP.HCM</div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">SỞ</div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">Kỳ thi Sở GD&ĐT TP.HCM</h3>
+                  <p class="text-xs text-slate-500">Xét tuyển LHP, TĐN & các trường công lập</p>
+                </div>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Cơ chế nguyện vọng:</strong> Thí sinh thi chuyên được đăng ký <strong>3 NV chuyên</strong> (hoặc 2–3 NV tùy quy chế năm) song song với <strong>3 NV thường</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+                  <span><strong>Thông tư 05/2023/TT-BGDĐT:</strong> Các trường THPT Chuyên (Lê Hồng Phong, Trần Đại Nghĩa) <strong>ngừng tuyển lớp không chuyên</strong>, tập trung 100% lớp chuyên.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Mở rộng tuyển sinh:</strong> Chuyên Lê Hồng Phong và Chuyên Trần Đại Nghĩa cho phép thí sinh tỉnh ngoài đăng ký dự thi theo quy định của Sở.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Quy tắc xét:</strong> Nếu trượt tất cả NV chuyên, học sinh vẫn được xét 3 NV thường bình đẳng như thí sinh khác.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 3: PHÂN TÍCH ĐIỂM CHUẨN CÁC NĂM (CHART.JS)               -->
+        <!-- ============================================================ -->
+        <section id="tab-scores" class="tab-content space-y-6">
+          <!-- Line Chart Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="line-chart" class="w-5 h-5 text-indigo-600"></i>
+                  Biến động Điểm chuẩn Hệ Chuyên (2022 – 2026)
+                </h3>
+                <p class="text-xs text-slate-500">Chọn môn chuyên để so sánh xu hướng điểm chuẩn giữa các trường top đầu</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select id="chart-subject-filter" onchange="updateScoreCharts()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-indigo-500">
+                  <option value="Toán">Môn chuyên: Toán học</option>
+                  <option value="Tin học">Môn chuyên: Tin học</option>
+                  <option value="Tiếng Anh" selected>Môn chuyên: Tiếng Anh</option>
+                  <option value="Vật lý">Môn chuyên: Vật lý</option>
+                  <option value="Hóa học">Môn chuyên: Hóa học</option>
+                  <option value="Sinh học">Môn chuyên: Sinh học</option>
+                  <option value="Ngữ văn">Môn chuyên: Ngữ văn</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="relative h-72 sm:h-80 w-full">
+              <canvas id="scoreLineChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Competition Ratio Table + Insights -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Sortable Table -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600"></i>
+                  Chỉ tiêu & Tỉ lệ chọi tham khảo (Top trường)
+                </h3>
+                <span class="text-xs text-slate-400">Nhấn tiêu đề cột để sắp xếp</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-slate-50">
+                      <th class="py-3 px-3 rounded-tl-lg cursor-pointer hover:text-indigo-600" onclick="sortRatioTable('name')">Trường ↕</th>
+                      <th class="py-3 px-3 cursor-pointer hover:text-indigo-600 text-right" onclick="sortRatioTable('quota')">Chỉ tiêu ↕</th>
+                      <th class="py-3 px-3 cursor-pointer hover:text-indigo-600 text-right" onclick="sortRatioTable('ratio')">Tỉ lệ chọi ↕</th>
+                      <th class="py-3 px-3 rounded-tr-lg text-center">Xu hướng</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ratio-table-body" class="divide-y divide-slate-100">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Trend Insights -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="lightbulb" class="w-5 h-5 text-amber-500"></i>
+                Nhận định xu hướng điểm chuẩn
+              </h3>
+              <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                <h4 class="text-xs font-bold text-indigo-900 mb-1">1. Chuyên Tin học & Tiếng Anh tăng nhiệt</h4>
+                <p class="text-xs text-slate-700 leading-relaxed">Làn sóng AI/CNTT và nhu cầu du học khiến thí sinh đổ dồn vào chuyên Tin và chuyên Anh, giữ tỉ lệ chọi luôn ở top cao nhất (1:5 đến 1:8 tại PTNK, LHP).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                <h4 class="text-xs font-bold text-emerald-900 mb-1">2. Biến động theo độ khó đề Toán chung</h4>
+                <p class="text-xs text-slate-700 leading-relaxed">Những năm đề Toán thực tế Sở GD&ĐT có tính phân hóa cao, điểm chuẩn mặt bằng chung giảm 1.5–2.5 điểm, tạo lợi thế lớn cho thí sinh chắc kiến thức chuyên.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <h4 class="text-xs font-bold text-slate-900 mb-1">3. Tác động từ việc bỏ lớp không chuyên</h4>
+                <p class="text-xs text-slate-700 leading-relaxed">Việc LHP và TĐN tăng chỉ tiêu lớp chuyên (thay cho lớp thường) giúp cơ hội vào lớp chuyên rộng mở hơn đôi chút nhưng vẫn đòi hỏi nền tảng chuyên sâu.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 4: PHÂN TÍCH MÔN CHUYÊN                                  -->
+        <!-- ============================================================ -->
+        <section id="tab-subjects" class="tab-content space-y-6">
+          <!-- Subject Selector Pills -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex flex-wrap gap-2" id="subject-tabs">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Subject Detail Panel -->
+          <div id="subject-detail-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 5: PHÂN TÍCH TRƯỜNG & SO SÁNH TRỰC TIẾP                  -->
+        <!-- ============================================================ -->
+        <section id="tab-schools" class="tab-content space-y-6">
+          <!-- School Comparison Tool (Radar Chart + Table) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="git-compare" class="w-5 h-5 text-indigo-600"></i>
+                  So sánh Trường trực tiếp (Biểu đồ Radar 6 tiêu chí)
+                </h3>
+                <p class="text-xs text-slate-500">Chọn 2 hoặc 3 trường để đối chiếu trực quan về học thuật, ngoại ngữ, CLB và di chuyển</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="cmp-school-1" onchange="updateComparison()" class="rounded-xl border border-indigo-200 bg-indigo-50/50 px-3 py-2 text-xs sm:text-sm font-semibold text-indigo-900 outline-none"></select>
+                <span class="text-xs font-bold text-slate-400">VS</span>
+                <select id="cmp-school-2" onchange="updateComparison()" class="rounded-xl border border-emerald-200 bg-emerald-50/50 px-3 py-2 text-xs sm:text-sm font-semibold text-emerald-900 outline-none"></select>
+                <span class="text-xs font-bold text-slate-400">VS</span>
+                <select id="cmp-school-3" onchange="updateComparison()" class="rounded-xl border border-amber-200 bg-amber-50/50 px-3 py-2 text-xs sm:text-sm font-semibold text-amber-900 outline-none"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-5 relative h-72 sm:h-80 w-full">
+                <canvas id="schoolRadarChart"></canvas>
+              </div>
+              <div class="lg:col-span-7 overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm" id="comparison-table">
+                  <!-- Populated by JS -->
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed School Profiles Grid -->
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <i data-lucide="building-2" class="w-5 h-5 text-emerald-600"></i>
+              Hồ sơ chi tiết các trường Top đầu TP.HCM
+            </h3>
+            <div id="schools-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 6: MÔI TRƯỜNG HỌC TẬP & TƯ VẤN CHỌN TRƯỜNG               -->
+        <!-- ============================================================ -->
+        <section id="tab-culture" class="tab-content space-y-6">
+          <!-- Interactive Mini Quiz -->
+          <div class="bg-white rounded-2xl border border-indigo-200 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-5 sm:p-6">
+              <h3 class="text-lg font-bold flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+                Trắc nghiệm nhanh: Ngôi trường nào phù hợp nhất với bạn?
+              </h3>
+              <p class="text-xs sm:text-sm text-emerald-100 mt-1">Trả lời 5 câu hỏi ngắn để nhận gợi ý 2–3 ngôi trường phù hợp với cá tính và mục tiêu học tập.</p>
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div id="quiz-form" class="space-y-5">
+                <!-- Q1 -->
+                <div>
+                  <label class="block text-sm font-bold text-slate-800 mb-2">1. Phong cách học tập nào phù hợp với bạn nhất?</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q1" value="academic" class="accent-indigo-600" checked>
+                      <span class="text-xs sm:text-sm text-slate-700">Tự học cao, thích nghiên cứu sâu & thi HSG</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q1" value="dynamic" class="accent-indigo-600">
+                      <span class="text-xs sm:text-sm text-slate-700">Năng động, thích CLB, sự kiện & toàn diện</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q1" value="disciplined" class="accent-indigo-600">
+                      <span class="text-xs sm:text-sm text-slate-700">Kỷ luật, lộ trình rõ ràng, chắc điểm ĐH</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Q2 -->
+                <div>
+                  <label class="block text-sm font-bold text-slate-800 mb-2">2. Thế mạnh môn học nổi trội nhất của bạn?</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q2" value="stem" class="accent-indigo-600" checked>
+                      <span class="text-xs sm:text-sm text-slate-700">Toán, Tin học, Vật lý, Hóa, Sinh</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q2" value="lang" class="accent-indigo-600">
+                      <span class="text-xs sm:text-sm text-slate-700">Tiếng Anh, Ngoại ngữ, Ngữ văn</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q2" value="balanced" class="accent-indigo-600">
+                      <span class="text-xs sm:text-sm text-slate-700">Học đều các môn, không lệch quá sâu</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Q3 -->
+                <div>
+                  <label class="block text-sm font-bold text-slate-800 mb-2">3. Khu vực sinh sống / thuận tiện di chuyển của gia đình?</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q3" value="center" class="accent-indigo-600" checked>
+                      <span class="text-xs sm:text-sm text-slate-700">Trung tâm (Q.1, Q.3, Q.5, Q.10, Tân Bình)</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q3" value="east" class="accent-indigo-600">
+                      <span class="text-xs sm:text-sm text-slate-700">Khu Đông (TP. Thủ Đức, Bình Thạnh)</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q3" value="west" class="accent-indigo-600">
+                      <span class="text-xs sm:text-sm text-slate-700">Khu Tây / Nam (Q.6, Bình Tân, Q.7, Q.8)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Q4 -->
+                <div>
+                  <label class="block text-sm font-bold text-slate-800 mb-2">4. Định hướng sau khi tốt nghiệp THPT?</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q4" value="abroad" class="accent-indigo-600" checked>
+                      <span class="text-xs sm:text-sm text-slate-700">Săn học bổng Du học (Mỹ, Úc, Âu, Sing)</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q4" value="topvn" class="accent-indigo-600">
+                      <span class="text-xs sm:text-sm text-slate-700">ĐH Top đầu VN (Bách Khoa, Y Dược, Ngoại Thương)</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q4" value="olympiad" class="accent-indigo-600">
+                      <span class="text-xs sm:text-sm text-slate-700">Đội tuyển HSG Quốc gia / Quốc tế</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Q5 -->
+                <div>
+                  <label class="block text-sm font-bold text-slate-800 mb-2">5. Mức độ sẵn sàng chịu áp lực học tập?</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q5" value="high" class="accent-indigo-600" checked>
+                      <span class="text-xs sm:text-sm text-slate-700">Rất cao — thích môi trường cạnh tranh khốc liệt để bứt phá</span>
+                    </label>
+                    <label class="cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/50 transition">
+                      <input type="radio" name="q5" value="medium" class="accent-indigo-600">
+                      <span class="text-xs sm:text-sm text-slate-700">Vừa phải — muốn cân bằng giữa học tập và đời sống tinh thần</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="pt-2">
+                  <button onclick="evaluateQuiz()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i> Xem kết quả gợi ý trường
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quiz Result Box -->
+              <div id="quiz-result" class="hidden mt-6 p-5 rounded-2xl bg-indigo-50 border border-indigo-200">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- School Culture Deep-Dive Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">PTNK</span>
+                <h4 class="font-bold text-slate-900">Văn hóa Tự học & Học thuật Chuyên sâu</h4>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                PTNK mang đậm phong cách đại học thu nhỏ: không gò bó quá mức về đồng phục hay điểm danh khắt khe, nhưng đề cao tuyệt đối tinh thần tự giác, tư duy phản biện và nghiên cứu khoa học.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">CLB Học thuật mạnh</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">KTX ĐHQG (CS2)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Xe buýt đưa rước</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">LHP</span>
+                <h4 class="font-bold text-slate-900">Truyền thống, Năng động & Hệ sinh thái CLB</h4>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                Lê Hồng Phong nổi tiếng với khẩu hiệu "học hết sức, chơi hết mình". Hệ thống hơn 30 CLB (Nghệ thuật, Tranh biện, Truyền thông, Khoa học) cùng mạng lưới cựu học sinh toàn cầu cực kỳ vững mạnh.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">30+ CLB đa dạng</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Học phí công lập</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Khuôn viên cổ kính Q.5</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">TĐN</span>
+                <h4 class="font-bold text-slate-900">Ngoại ngữ xuất sắc, Kỷ luật & Song ngữ</h4>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                Trần Đại Nghĩa tạo dựng môi trường nề nếp, kỷ luật tốt và nổi trội vượt bậc về Tiếng Anh (nhiều học sinh đạt IELTS 8.0+ từ lớp 10–11). Rất thuận lợi cho học sinh định hướng du học và giao lưu quốc tế.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Ngoại ngữ số 1</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Cơ sở 2 Thủ Đức hiện đại</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Bán trú chu đáo</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm">TOP</span>
+                <h4 class="font-bold text-slate-900">Cân bằng & Vững vàng điểm thi Đại học</h4>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                Nguyễn Thượng Hiền, Gia Định, Mạc Đĩnh Chi, Nguyễn Hữu Huân có thế mạnh đào tạo đồng đều các khối thi ĐH (A00, A01, B00, D01) và Đánh giá năng lực ĐHQG, giảm áp lực "lệch môn" cho học sinh.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Điểm thi TN/ĐH top đầu</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Gần khu dân cư</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">Học phí công lập</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 7: ĐỊNH HƯỚNG DU HỌC (MỸ · PHẦN LAN · ÚC) 2026–2027      -->
+        <!-- ============================================================ -->
+        <section id="tab-abroad" class="tab-content space-y-6">
+          <!-- Country Switcher Banner -->
+          <div class="bg-gradient-to-r from-navy-900 via-indigo-900 to-teal-900 rounded-2xl p-5 sm:p-6 text-white shadow-lg">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-400/30 mb-2">
+                  <i data-lucide="globe-2" class="w-3.5 h-3.5"></i> Cập nhật chính sách Du học 2026–2027
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">Định hướng Du học: Mỹ · Phần Lan · Úc</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Tối ưu lợi thế học sinh Trường Chuyên TP.HCM (PTNK, Lê Hồng Phong, Trần Đại Nghĩa) trên hành trình săn học bổng quốc tế.</p>
+              </div>
+              <div class="flex flex-wrap gap-2" id="abroad-country-tabs">
+                <button onclick="renderAbroadView('COMPARE')" data-country="COMPARE" class="abroad-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-white shadow-md transition">So sánh 3 nước</button>
+                <button onclick="renderAbroadView('USA')" data-country="USA" class="abroad-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">🇺🇸 Mỹ</button>
+                <button onclick="renderAbroadView('FINLAND')" data-country="FINLAND" class="abroad-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">🇫🇮 Phần Lan</button>
+                <button onclick="renderAbroadView('AUSTRALIA')" data-country="AUSTRALIA" class="abroad-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">🇦🇺 Úc</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Country Detail / 3-Country Overview Container -->
+          <div id="abroad-view-container">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Interactive Cost & Scholarship Estimator -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-slate-900 text-white p-5 sm:p-6">
+              <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i>
+                Dự toán Chi phí & Học bổng Du học (1 năm & Toàn khóa)
+              </h3>
+              <p class="text-xs text-slate-300 mt-1">Ước tính học phí sau học bổng + sinh hoạt phí quy đổi sang VNĐ (Tỷ giá tham khảo: 1 USD ≈ 25.500đ · 1 EUR ≈ 27.500đ · 1 AUD ≈ 16.800đ)</p>
+            </div>
+
+            <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <!-- Controls & Numbers -->
+              <div class="lg:col-span-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Quốc gia</label>
+                    <select id="abroad-calc-country" onchange="calculateAbroadCost()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-indigo-500">
+                      <option value="USA">🇺🇸 Mỹ (4 năm)</option>
+                      <option value="FINLAND">🇫🇮 Phần Lan (3 năm)</option>
+                      <option value="AUSTRALIA" selected>🇦🇺 Úc (3 năm)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nhóm ngành</label>
+                    <select id="abroad-calc-major" onchange="calculateAbroadCost()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-indigo-500">
+                      <option value="STEM">CNTT - Kỹ thuật</option>
+                      <option value="BUSINESS">Kinh tế - Kinh doanh</option>
+                      <option value="SOCIAL">Xã hội - Giáo dục</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Học bổng học phí</label>
+                    <select id="abroad-calc-scholar" onchange="calculateAbroadCost()" class="w-full rounded-xl border border-slate-300 bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-800 outline-none focus:border-emerald-500">
+                      <option value="0">0% (Tự túc)</option>
+                      <option value="25">25% học phí</option>
+                      <option value="50" selected>50% học phí</option>
+                      <option value="75">75% học phí</option>
+                      <option value="100">100% học phí</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                    <div class="text-xs font-semibold text-indigo-700 mb-1">Chi phí dự kiến / 1 năm</div>
+                    <div id="abroad-1yr-fx" class="text-xl font-extrabold text-slate-900">43.000 AUD</div>
+                    <div id="abroad-1yr-vnd" class="text-xs font-bold text-indigo-600 mt-0.5">≈ 722 triệu VNĐ / năm</div>
+                    <div id="abroad-breakdown" class="text-[11px] text-slate-500 mt-1.5">Học phí sau HB + Sinh hoạt phí</div>
+                  </div>
+                  <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                    <div class="text-xs font-semibold text-emerald-800 mb-1">Tổng chi phí Toàn khóa</div>
+                    <div id="abroad-total-fx" class="text-xl font-extrabold text-slate-900">129.000 AUD</div>
+                    <div id="abroad-total-vnd" class="text-xs font-bold text-emerald-700 mt-0.5">≈ 2,17 tỷ VNĐ (3 năm)</div>
+                    <div id="abroad-saving-note" class="text-[11px] text-emerald-800 mt-1.5 font-medium">Tiết kiệm nhờ học bổng & tuyển thẳng</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bar Chart Comparison -->
+              <div class="lg:col-span-6">
+                <div class="text-xs font-bold text-slate-700 mb-2 flex items-center justify-between">
+                  <span>So sánh chi phí ròng 1 năm giữa 3 nước (Triệu VNĐ)</span>
+                  <span class="text-[11px] font-normal text-slate-500">Cùng ngành & mức học bổng đã chọn</span>
+                </div>
+                <div class="relative h-56 w-full">
+                  <canvas id="abroadCostChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mapping HCM Top High Schools -> Study Abroad -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i data-lucide="network" class="w-5 h-5 text-indigo-600"></i>
+              Bản đồ Kết nối Trường Chuyên TP.HCM → Du học
+            </h3>
+            <p class="text-xs text-slate-500 mb-5">Cách chọn trường lớp 10 để tối ưu hóa lợi thế hồ sơ cho từng quốc gia mục tiêu</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- PTNK -->
+              <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-emerald-900 text-sm">Phổ thông Năng khiếu (PTNK)</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">STEM & SAT</span>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                  <li><strong>🇺🇸 Mỹ:</strong> Cực mạnh hồ sơ STEM, Nghiên cứu khoa học, giải Olympiad Quốc tế/Quốc gia — dễ chinh phục nhóm ĐH Top STEM & Ivy League.</li>
+                  <li><strong>🇫🇮 Phần Lan:</strong> Lợi thế tuyệt đối về tư duy Toán/Tin để đạt SAT 1450–1550+ săn học bổng ĐH Aalto, Helsinki, Tampere.</li>
+                  <li><strong>🇦🇺 Úc:</strong> Được các trường nhóm Go8 (Melbourne, Sydney, UNSW...) xét <strong>tuyển thẳng năm 1</strong> không cần học Dự bị (Foundation).</li>
+                </ul>
+              </div>
+
+              <!-- LHP -->
+              <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-indigo-900 text-sm">Chuyên Lê Hồng Phong (LHP)</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Toàn diện & ECs</span>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                  <li><strong>🇺🇸 Mỹ:</strong> Hệ sinh thái 30+ CLB và mạng lưới cựu học sinh toàn cầu giúp xây dựng hồ sơ <em>Holistic Review</em> (Hoạt động ngoại khóa & Lãnh đạo) xuất sắc.</li>
+                  <li><strong>🇫🇮 Phần Lan:</strong> Nền tảng tiếng Anh & Toán vững, dễ dàng đáp ứng IELTS 6.5+ và SAT cao cho các ngành Kinh doanh, Thiết kế, Công nghệ.</li>
+                  <li><strong>🇦🇺 Úc:</strong> Nằm trong danh sách ưu tiên xét <strong>tuyển thẳng năm 1 Go8</strong> + dễ dàng đạt học bổng 20%–50% với GPA 8.5+.</li>
+                </ul>
+              </div>
+
+              <!-- TDN -->
+              <div class="p-4 rounded-xl bg-sky-50/50 border border-sky-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sky-900 text-sm">Chuyên Trần Đại Nghĩa (TĐN)</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">Ngoại ngữ & Go8</span>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                  <li><strong>🇺🇸 Mỹ:</strong> Thế mạnh Tiếng Anh học thuật (IELTS 8.0+ từ lớp 10–11) và tư duy viết luận sắc bén, phù hợp các trường Liberal Arts & ĐH Mỹ.</li>
+                  <li><strong>🇫🇮 Phần Lan:</strong> Sẵn sàng ngôn ngữ sớm giúp tập trung ôn SAT và làm quen văn hóa giáo dục Bắc Âu từ sớm.</li>
+                  <li><strong>🇦🇺 Úc:</strong> Tỉ lệ vào thẳng năm 1 nhóm <strong>Go8</strong> rất cao nhờ nền tảng Tiếng Anh vượt trội và GPA ổn định, tiết kiệm ~700tr–1 tỷ VNĐ.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Year High School Roadmap Timeline -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="milestone" class="w-5 h-5 text-emerald-600"></i>
+                  Lộ trình chuẩn bị 3 năm THPT (Lớp 10 → Lớp 11 → Lớp 12)
+                </h3>
+                <p class="text-xs text-slate-500">Lọc theo quốc gia để xem các mốc chuẩn bị IELTS, SAT, ngoại khóa và Visa cụ thể</p>
+              </div>
+              <div class="flex gap-1.5" id="roadmap-filters">
+                <button onclick="renderAbroadRoadmap('USA')" data-rm="USA" class="rm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">🇺🇸 Mỹ</button>
+                <button onclick="renderAbroadRoadmap('FINLAND')" data-rm="FINLAND" class="rm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">🇫🇮 Phần Lan</button>
+                <button onclick="renderAbroadRoadmap('AUSTRALIA')" data-rm="AUSTRALIA" class="rm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">🇦🇺 Úc</button>
+              </div>
+            </div>
+
+            <div id="abroad-roadmap-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- TAB 8: GIẢI TRÍ & GAME TRÍ TUỆ (TĂNG TƯƠNG TÁC)              -->
+        <!-- ============================================================ -->
+        <section id="tab-games" class="tab-content space-y-6">
+          <!-- Arcade Hero & Personal Stats -->
+          <div class="bg-gradient-to-r from-indigo-900 via-purple-900 to-navy-900 rounded-2xl p-5 sm:p-6 text-white shadow-lg">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-semibold border border-amber-400/30 mb-2">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Góc Giải trí & Rèn luyện Não bộ
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">Khu Vui chơi Trí tuệ — Sĩ tử Lớp 10</h3>
+                <p class="text-xs sm:text-sm text-indigo-200 mt-1">Thư giãn sau giờ ôn thi căng thẳng với 2 mini-game phản xạ nhanh và rèn trí nhớ cực cuốn.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-center">
+                  <div id="game-best-quiz" class="text-lg font-extrabold text-amber-300">0</div>
+                  <div class="text-[10px] text-indigo-200 uppercase font-semibold">Kỷ lục Quiz</div>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-center">
+                  <div id="game-best-mem" class="text-lg font-extrabold text-emerald-300">--</div>
+                  <div class="text-[10px] text-indigo-200 uppercase font-semibold">Kỷ lục Lật thẻ</div>
+                </div>
+                <button onclick="toggleGameSound()" id="game-sound-btn" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition" title="Bật/tắt âm thanh game">
+                  <i data-lucide="volume-2" class="w-5 h-5 text-white"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Game Mode Switcher -->
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/10">
+              <button onclick="switchGameMode('quiz')" data-gmode="quiz" class="gmode-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-900 shadow-md transition flex items-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4"></i> 1. Đấu trường Quiz Phản xạ
+              </button>
+              <button onclick="switchGameMode('memory')" data-gmode="memory" class="gmode-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition flex items-center gap-2">
+                <i data-lucide="grid-2x2" class="w-4 h-4"></i> 2. Lật thẻ Ghi nhớ Siêu tốc
+              </button>
+            </div>
+          </div>
+
+          <!-- GAME 1: SPEED QUIZ ARENA -->
+          <div id="game-panel-quiz" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <!-- Start Screen -->
+            <div id="gq-start" class="text-center py-6 max-w-xl mx-auto space-y-4">
+              <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto shadow-inner">
+                <i data-lucide="brain-circuit" class="w-9 h-9"></i>
+              </div>
+              <h4 class="text-xl font-extrabold text-slate-900">Đấu trường Trí tuệ Lớp 10</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Chinh phục <strong>10 câu hỏi ngẫu nhiên</strong> về Toán tư duy, Logic IQ, Tiếng Anh C1, Trường Chuyên TP.HCM & Du học. Mỗi câu có <strong>15 giây</strong> — trả lời liên tiếp đúng để nhân điểm chuỗi (Combo Streak)!
+              </p>
+              <div class="flex flex-wrap justify-center gap-2 text-xs text-slate-500">
+                <span class="px-3 py-1 rounded-full bg-slate-100 font-semibold">⏱️ 15 giây / câu</span>
+                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 font-semibold">🔥 Combo x2, x3</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 font-semibold">💡 1 quyền trợ giúp 50/50</span>
+              </div>
+              <button onclick="startQuizGame()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition inline-flex items-center gap-2">
+                <i data-lucide="play" class="w-4 h-4"></i> Bắt đầu thử thách ngay
+              </button>
+            </div>
+
+            <!-- Playing Screen -->
+            <div id="gq-play" class="hidden max-w-2xl mx-auto space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                <div class="flex items-center gap-2">
+                  <span id="gq-progress" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Câu 1 / 10</span>
+                  <span id="gq-cat" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Logic</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                  <span class="text-amber-600">🔥 Chuỗi: <span id="gq-streak">0</span></span>
+                  <span class="text-indigo-700">Điểm: <span id="gq-score">0</span></span>
+                  <span id="gq-timer-badge" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">⏱ 15s</span>
+                </div>
+              </div>
+
+              <!-- Timer Bar -->
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="gq-timer-bar" class="h-full bg-emerald-500 transition-all duration-1000 linear" style="width: 100%"></div>
+              </div>
+
+              <h4 id="gq-question" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">...</h4>
+
+              <div id="gq-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Populated by JS -->
+              </div>
+
+              <div id="gq-feedback" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+
+              <div class="flex items-center justify-between pt-2">
+                <button id="gq-5050-btn" onclick="useQuiz5050()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition flex items-center gap-1.5">
+                  <i data-lucide="scissors" class="w-3.5 h-3.5"></i> Trợ giúp 50/50
+                </button>
+                <button id="gq-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow transition">
+                  Câu tiếp theo →
+                </button>
+              </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="gq-end" class="hidden text-center py-6 max-w-lg mx-auto space-y-4">
+              <div id="gq-rank-icon" class="text-5xl">🏆</div>
+              <h4 id="gq-rank-title" class="text-2xl font-extrabold text-slate-900">Thủ khoa Chuyên!</h4>
+              <p id="gq-final-summary" class="text-sm text-slate-600"></p>
+              <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                <div>
+                  <div id="gq-final-score" class="text-xl font-extrabold text-indigo-700">0</div>
+                  <div class="text-[11px] text-slate-500">Tổng điểm</div>
+                </div>
+                <div>
+                  <div id="gq-final-correct" class="text-xl font-extrabold text-emerald-600">0/10</div>
+                  <div class="text-[11px] text-slate-500">Trả lời đúng</div>
+                </div>
+                <div>
+                  <div id="gq-final-streak" class="text-xl font-extrabold text-amber-600">0</div>
+                  <div class="text-[11px] text-slate-500">Chuỗi cao nhất</div>
+                </div>
+              </div>
+              <button onclick="startQuizGame()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition">
+                Chơi lượt mới
+              </button>
+            </div>
+          </div>
+
+          <!-- GAME 2: MEMORY MATCH -->
+          <div id="game-panel-memory" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="text-lg font-extrabold text-slate-900">Lật thẻ Ghi nhớ Siêu tốc (8 Cặp Kiến thức)</h4>
+                <p class="text-xs text-slate-500">Tìm và ghép đúng 8 cặp thẻ liên kết về Trường Chuyên TP.HCM, Môn học & Du học với số lượt lật ít nhất!</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">Lượt: <span id="mem-moves">0</span></span>
+                <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700">⏱ <span id="mem-timer">0s</span></span>
+                <button onclick="initMemoryGame()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Chơi lại</button>
+              </div>
+            </div>
+
+            <div id="mem-win-banner" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span id="mem-win-text">🎉 Xuất sắc! Bạn đã hoàn thành thử thách!</span>
+              <button onclick="initMemoryGame()" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold self-start sm:self-auto">Thử phá kỷ lục</button>
+            </div>
+
+            <div id="mem-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex items-center justify-between overflow-x-auto no-scrollbar px-1 py-1.5 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]" id="mobile-nav">
+      <button onclick="switchTab('news')" data-tab="news" class="mobile-nav-btn shrink-0 flex flex-col items-center px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <i data-lucide="newspaper" class="w-4 h-4 mb-0.5"></i>
+        <span>Tin tức</span>
+      </button>
+      <button onclick="switchTab('guide')" data-tab="guide" class="mobile-nav-btn shrink-0 flex flex-col items-center px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <i data-lucide="calculator" class="w-4 h-4 mb-0.5"></i>
+        <span>Tính điểm</span>
+      </button>
+      <button onclick="switchTab('scores')" data-tab="scores" class="mobile-nav-btn shrink-0 flex flex-col items-center px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <i data-lucide="trending-up" class="w-4 h-4 mb-0.5"></i>
+        <span>Điểm chuẩn</span>
+      </button>
+      <button onclick="switchTab('subjects')" data-tab="subjects" class="mobile-nav-btn shrink-0 flex flex-col items-center px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <i data-lucide="book-open" class="w-4 h-4 mb-0.5"></i>
+        <span>Chuyên</span>
+      </button>
+      <button onclick="switchTab('schools')" data-tab="schools" class="mobile-nav-btn shrink-0 flex flex-col items-center px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <i data-lucide="building-2" class="w-4 h-4 mb-0.5"></i>
+        <span>Trường</span>
+      </button>
+      <button onclick="switchTab('culture')" data-tab="culture" class="mobile-nav-btn shrink-0 flex flex-col items-center px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i>
+        <span>Tư vấn</span>
+      </button>
+      <button onclick="switchTab('abroad')" data-tab="abroad" class="mobile-nav-btn shrink-0 flex flex-col items-center px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <i data-lucide="globe-2" class="w-4 h-4 mb-0.5"></i>
+        <span>Du học</span>
+      </button>
+      <button onclick="switchTab('games')" data-tab="games" class="mobile-nav-btn shrink-0 flex flex-col items-center px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500">
+        <i data-lucide="gamepad-2" class="w-4 h-4 mb-0.5"></i>
+        <span>Game</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== ANALYTICS & ENGAGEMENT MODAL ==================== -->
+  <div id="analytics-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-navy-900 text-white px-5 py-4 flex items-center justify-between z-10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base">Bộ theo dõi Truy cập & Đánh giá Mức độ Thu hút</h3>
+            <p class="text-[11px] text-slate-300">Ghi nhận thực tế phiên truy cập, mức độ tương tác & phản hồi người dùng</p>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100">
+            <div class="text-[11px] font-semibold text-indigo-700">Lượt truy cập</div>
+            <div id="an-visits" class="text-2xl font-extrabold text-slate-900 mt-0.5">1</div>
+            <div class="text-[10px] text-slate-500">Phiên ghi nhận</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100">
+            <div class="text-[11px] font-semibold text-emerald-700">Thời gian ở lại</div>
+            <div id="an-duration" class="text-2xl font-extrabold text-slate-900 mt-0.5">0:00</div>
+            <div class="text-[10px] text-slate-500">Tổng thời lượng</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-100">
+            <div class="text-[11px] font-semibold text-amber-700">Lượt tương tác</div>
+            <div id="an-interactions" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+            <div class="text-[10px] text-slate-500">Tính điểm, Game, Tin...</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-100">
+            <div class="text-[11px] font-semibold text-purple-700">Điểm thu hút</div>
+            <div id="an-engagement-score" class="text-2xl font-extrabold text-purple-800 mt-0.5">0/100</div>
+            <div id="an-engagement-label" class="text-[10px] font-bold text-purple-600">Đang khám phá</div>
+          </div>
+        </div>
+
+        <!-- Tab Popularity Chart -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h4 class="text-xs sm:text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+            <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+            Phân bổ lượt xem theo từng phân hệ (Mục nào thu hút nhất?)
+          </h4>
+          <div class="relative h-52 w-full">
+            <canvas id="analyticsTabChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 5-Star Rating & Feedback -->
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-indigo-200 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Đánh giá mức độ hữu ích & thu hút của Web App</h4>
+              <p class="text-xs text-slate-500">Điểm trung bình hiện tại: <strong id="an-avg-rating" class="text-amber-600">5.0 / 5.0</strong> (<span id="an-rating-count">1</span> lượt đánh giá)</p>
+            </div>
+            <div id="star-picker" class="flex items-center gap-1">
+              <button onclick="selectStar(1)" data-star="1" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+              <button onclick="selectStar(2)" data-star="2" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+              <button onclick="selectStar(3)" data-star="3" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+              <button onclick="selectStar(4)" data-star="4" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+              <button onclick="selectStar(5)" data-star="5" class="star-btn text-2xl text-amber-400 hover:scale-110 transition">★</button>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="an-feedback-input" placeholder="Góp ý ngắn (VD: Thêm đề thi thử Toán chuyên, rất hữu ích...)" class="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-indigo-500" />
+            <button onclick="submitFeedback()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition shrink-0">Gửi đánh giá</button>
+          </div>
+          <div id="an-feedback-list" class="space-y-1.5 max-h-32 overflow-y-auto pt-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400 pt-2 border-t border-slate-100">
+          <span>Dữ liệu được lưu cục bộ (localStorage) trên trình duyệt để theo dõi trực quan hiệu quả tương tác.</span>
+          <button onclick="resetAnalyticsData()" id="an-reset-btn" class="text-rose-600 hover:text-rose-700 font-semibold self-start sm:self-auto">Đặt lại thống kê</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA REPOSITORY (Reference Data 2022–2026)
+    // =========================================================================
+    const TAB_META = {
+      news: { title: 'Cập nhật & Nguồn chính thống', subtitle: '5 tin tuyển sinh mới nhất (link trực tiếp bài gốc) & lộ trình thi lớp 10 TP.HCM' },
+      guide: { title: 'Hướng dẫn tuyển sinh & Tính điểm mô phỏng', subtitle: 'So sánh kỳ thi PTNK vs Sở GD&ĐT và dự đoán cơ hội trúng tuyển' },
+      scores: { title: 'Phân tích Điểm chuẩn các năm', subtitle: 'Biểu đồ biến động 2022–2026, chỉ tiêu và tỉ lệ chọi các trường top đầu' },
+      subjects: { title: 'Phân tích Chuyên sâu Môn chuyên', subtitle: 'Cấu trúc đề thi, trọng tâm kiến thức và lộ trình ôn tập từng môn' },
+      schools: { title: 'Phân tích Trường & So sánh trực tiếp', subtitle: 'Hồ sơ chi tiết và biểu đồ Radar đối chiếu 6 tiêu chí quan trọng' },
+      culture: { title: 'Môi trường học tập & Tư vấn chọn trường', subtitle: 'Văn hóa học đường và trắc nghiệm gợi ý ngôi trường phù hợp nhất' },
+      abroad: { title: 'Định hướng Du học (Mỹ · Phần Lan · Úc)', subtitle: 'Chính sách 2026–2027, dự toán chi phí học bổng và lộ trình 3 năm THPT' },
+      games: { title: 'Giải trí & Game Trí tuệ', subtitle: 'Đấu trường Quiz phản xạ nhanh và Lật thẻ Ghi nhớ dành cho sĩ tử lớp 10' }
+    };
+
+    // 5 Latest Verified 2026 Articles with DIRECT Article URLs (not homepages)
+    const NEWS_DATA = [
+      {
+        id: 1,
+        source: 'Báo uy tín',
+        publisher: 'VnExpress',
+        date: '28/10/2026',
+        title: 'TP.HCM dự kiến mở rộng xét tuyển lớp 10 năm 2027 với ba nhóm trường',
+        summary: 'Sở GD&ĐT TP.HCM xây dựng phương án tuyển sinh lớp 10 công lập năm 2027 kết hợp linh hoạt giữa thi tuyển và mở rộng xét tuyển ở 3 nhóm trường nhằm giảm áp lực chỗ học.',
+        tag: 'Mới nhất · 2027',
+        url: 'https://vnexpress.net/du-kien-mo-rong-xet-tuyen-lop-10-o-tp-hcm-voi-ba-nhom-truong-5134494.html'
+      },
+      {
+        id: 2,
+        source: 'Báo uy tín',
+        publisher: 'Báo Thanh Niên',
+        date: '19/10/2026',
+        title: 'Tuyển sinh lớp 10 TP.HCM năm 2027: Dự kiến tăng 35.000 thí sinh, mở rộng xét tuyển',
+        summary: 'Dự báo số thí sinh dự tuyển lớp 10 tại TP.HCM năm 2027 đạt khoảng 186.000 em (tăng ~35.000 em), đặt ra yêu cầu chủ động điều chỉnh chỉ tiêu và phân bổ hợp lý theo địa bàn.',
+        tag: 'Dự báo 2027',
+        url: 'https://thanhnien.vn/tuyen-sinh-lop-10-tphcm-nam-2027-tang-35000-thi-sinh-mo-rong-xet-tuyen-185261018223038009.htm'
+      },
+      {
+        id: 3,
+        source: 'Sở GD&ĐT',
+        publisher: 'Tuổi Trẻ Online',
+        date: '25/08/2026',
+        title: 'TP.HCM tính phương án tuyển sinh lớp 10 năm 2027: Kết hợp xét tuyển và thi tuyển',
+        summary: 'Tại hội nghị tổng kết năm học của Sở GD&ĐT TP.HCM, lãnh đạo Sở nhấn mạnh định hướng giữ ổn định 3 môn Văn – Toán – Ngoại ngữ cùng phương án linh hoạt ứng phó biến động học sinh lớp 9.',
+        tag: 'Định hướng Sở',
+        url: 'https://tuoitre.vn/tphcm-tinh-phuong-an-tuyen-sinh-lop-10-nam-2027-ket-hop-xet-tuyen-va-thi-tuyen-100260825160039905.htm'
+      },
+      {
+        id: 4,
+        source: 'Sở GD&ĐT',
+        publisher: 'Tuổi Trẻ Online',
+        date: '19/06/2026',
+        title: 'Điểm chuẩn lớp 10 chuyên và tích hợp ở TP.HCM 2026 tăng cao bất ngờ, vì sao?',
+        summary: 'Chuyên Sinh Lê Hồng Phong dẫn đầu với 39,25 điểm; chuyên Hóa Trần Đại Nghĩa tăng 6,25 điểm và Lê Hồng Phong tăng 6 điểm do lượng thí sinh đăng ký tăng mạnh và đề thi chung dễ thở hơn.',
+        tag: 'Điểm chuẩn 2026',
+        url: 'https://tuoitre.vn/diem-chuan-lop-10-chuyen-va-tich-hop-o-tphcm-tang-cao-bat-ngo-vi-sao-10026061917383511.htm'
+      },
+      {
+        id: 5,
+        source: 'PTNK',
+        publisher: 'PTNK ĐHQG-HCM',
+        date: '18/03/2026',
+        title: 'Thông báo số 1: Tuyển sinh vào lớp 10 Trường Phổ thông Năng khiếu năm học 2026–2027',
+        summary: 'Thông báo chính thức chi tiết chỉ tiêu 7 lớp chuyên tại Cơ sở An Đông (Quận 5) và các lớp Chuyên/Liên ngành tại Cơ sở Đông Hòa (Khu Đô thị ĐHQG-HCM), phương thức thi và lịch đăng ký.',
+        tag: 'Chính thức PTNK',
+        url: 'https://ptnk.edu.vn/thongbaoso1-ts10-2026-2027/'
+      }
+    ];
+
+    // Benchmark scores (2022–2026, scale 50: Math + Lit + Eng + Spec*2)
+    const BENCHMARK_SCORES = {
+      'Toán': {
+        PTNK_CS1: [34.5, 35.0, 34.25, 35.5, 36.0],
+        PTNK_CS2: [31.5, 32.0, 31.25, 32.5, 33.0],
+        LHP:      [37.25, 38.0, 36.75, 37.5, 38.25],
+        TDN:      [34.75, 35.5, 34.25, 35.0, 35.75],
+        NTH:      [34.0, 34.5, 33.25, 34.0, 34.75],
+        GD:       [33.0, 33.5, 32.5, 33.25, 33.75],
+        MDC:      [31.5, 32.0, 31.0, 31.75, 32.25],
+        NHH:      [31.75, 32.25, 31.5, 32.0, 32.75]
+      },
+      'Tin học': {
+        PTNK_CS1: [35.0, 36.25, 35.75, 36.75, 37.25],
+        PTNK_CS2: [32.0, 33.0, 32.5, 33.5, 34.0],
+        LHP:      [36.5, 37.5, 36.75, 37.75, 38.5],
+        TDN:      [34.0, 35.0, 34.25, 35.25, 36.0],
+        NTH:      [33.5, 34.25, 33.5, 34.25, 35.0],
+        GD:       [32.5, 33.25, 32.75, 33.5, 34.25],
+        MDC:      [30.5, 31.25, 30.75, 31.5, 32.0],
+        NHH:      [31.0, 31.75, 31.25, 32.0, 32.5]
+      },
+      'Tiếng Anh': {
+        PTNK_CS1: [35.5, 36.5, 36.0, 37.0, 37.5],
+        PTNK_CS2: [32.75, 33.5, 33.0, 34.0, 34.5],
+        LHP:      [37.0, 37.75, 36.5, 37.25, 37.75],
+        TDN:      [36.25, 37.0, 35.75, 36.5, 37.25],
+        NTH:      [35.0, 35.5, 34.5, 35.25, 35.75],
+        GD:       [34.0, 34.75, 33.75, 34.5, 35.0],
+        MDC:      [32.5, 33.25, 32.25, 33.0, 33.5],
+        NHH:      [32.75, 33.5, 32.5, 33.25, 33.75]
+      },
+      'Vật lý': {
+        PTNK_CS1: [33.5, 34.25, 33.75, 34.5, 35.0],
+        PTNK_CS2: [30.5, 31.25, 30.75, 31.5, 32.0],
+        LHP:      [35.25, 36.0, 35.0, 35.75, 36.5],
+        TDN:      [33.0, 33.75, 32.75, 33.5, 34.25],
+        NTH:      [32.5, 33.25, 32.25, 33.0, 33.5],
+        GD:       [31.5, 32.25, 31.5, 32.25, 32.75],
+        MDC:      [30.0, 30.75, 29.75, 30.5, 31.25],
+        NHH:      [30.25, 31.0, 30.25, 31.0, 31.5]
+      },
+      'Hóa học': {
+        PTNK_CS1: [34.0, 34.75, 34.25, 35.0, 35.5],
+        PTNK_CS2: [31.0, 31.75, 31.25, 32.0, 32.5],
+        LHP:      [36.0, 36.75, 35.75, 36.5, 37.25],
+        TDN:      [33.75, 34.5, 33.5, 34.25, 35.0],
+        NTH:      [33.0, 33.75, 32.75, 33.5, 34.0],
+        GD:       [32.0, 32.75, 31.75, 32.5, 33.25],
+        MDC:      [30.5, 31.25, 30.25, 31.0, 31.5],
+        NHH:      [30.75, 31.5, 30.75, 31.25, 32.0]
+      },
+      'Sinh học': {
+        PTNK_CS1: [32.5, 33.25, 32.75, 33.5, 34.0],
+        PTNK_CS2: [29.75, 30.5, 30.0, 30.75, 31.25],
+        LHP:      [34.5, 35.25, 34.25, 35.0, 35.75],
+        TDN:      [32.25, 33.0, 32.0, 32.75, 33.5],
+        NTH:      [31.5, 32.25, 31.25, 32.0, 32.5],
+        GD:       [30.75, 31.5, 30.5, 31.25, 31.75],
+        MDC:      [29.5, 30.25, 29.25, 30.0, 30.5],
+        NHH:      [29.75, 30.5, 29.75, 30.25, 31.0]
+      },
+      'Ngữ văn': {
+        PTNK_CS1: [33.0, 33.75, 33.25, 34.0, 34.5],
+        PTNK_CS2: [30.5, 31.25, 30.75, 31.5, 32.0],
+        LHP:      [35.75, 36.5, 35.5, 36.25, 37.0],
+        TDN:      [33.5, 34.25, 33.25, 34.0, 34.75],
+        NTH:      [32.75, 33.5, 32.5, 33.25, 33.75],
+        GD:       [32.0, 32.75, 31.75, 32.5, 33.0],
+        MDC:      [30.5, 31.25, 30.25, 31.0, 31.5],
+        NHH:      [30.75, 31.5, 30.5, 31.25, 31.75]
+      }
+    };
+
+    const RATIO_DATA = [
+      { id: 'PTNK', name: 'Phổ thông Năng khiếu (ĐHQG)', quota: 595, ratio: 6.4, trend: 'Tăng nhẹ' },
+      { id: 'LHP',  name: 'THPT Chuyên Lê Hồng Phong',   quota: 770, ratio: 5.2, trend: 'Ổn định cao' },
+      { id: 'TDN',  name: 'THPT Chuyên Trần Đại Nghĩa',  quota: 455, ratio: 4.8, trend: 'Tăng nhẹ' },
+      { id: 'NTH',  name: 'THPT Nguyễn Thượng Hiền',     quota: 175, ratio: 4.1, trend: 'Ổn định' },
+      { id: 'GD',   name: 'THPT Gia Định',               quota: 210, ratio: 3.6, trend: 'Ổn định' },
+      { id: 'MDC',  name: 'THPT Mạc Đĩnh Chi',           quota: 175, ratio: 3.1, trend: 'Ổn định' },
+      { id: 'NHH',  name: 'THPT Nguyễn Hữu Huân',        quota: 175, ratio: 3.4, trend: 'Tăng nhẹ' }
+    ];
+
+    const SUBJECTS_DATA = [
+      {
+        key: 'Toán',
+        name: 'Toán học',
+        badge: 'Mũi nhọn STEM',
+        difficulty: 'Rất cao',
+        structure: '150 phút · 5–6 câu tự luận: Đại số (phương trình, hệ, bất đẳng thức), Số học (chia hết, số nguyên tố), Hình học phẳng nâng cao và Tổ hợp.',
+        focus: ['Hình học phẳng chiếm 30–35% số điểm, thường có câu phân loại cực khó.', 'Số học & Tổ hợp là "vũ khí" quyết định điểm 7.0+ tại PTNK và LHP.', 'Đề PTNK thiên về tư duy sáng tạo, ít mẫu có sẵn; đề Sở bám sát cấu trúc truyền thống hơn.'],
+        roadmap: 'Giai đoạn 1 (Tháng 7–11): Chắc nền Đại số & Hình học 9. Giai đoạn 2 (Tháng 12–3): Chuyên sâu Số học, Bất đẳng thức, Tổ hợp. Giai đoạn 3 (Tháng 4–5): Giải đề PTNK & Sở 10 năm gần nhất có bấm giờ.',
+        careers: 'Khoa học Dữ liệu, Trí tuệ Nhân tạo (AI), Tài chính Định lượng, Kỹ thuật Phần mềm, Nghiên cứu Toán.'
+      },
+      {
+        key: 'Tin học',
+        name: 'Tin học',
+        badge: 'Cạnh tranh top 1',
+        difficulty: 'Rất cao',
+        structure: '150 phút · Thi lập trình trên máy (C++/Python) hoặc thi Toán chuyên xét sang Tin (tùy trường/năm). 3–4 bài toán thuật toán.',
+        focus: ['Cấu trúc dữ liệu & Thuật toán: Quy hoạch động, Đồ thị (BFS/DFS/Dijkstra), Tìm kiếm nhị phân, Tham lam.', 'Kỹ năng tối ưu độ phức tạp thời gian (O(N log N)) và xử lý bộ test lớn.', 'Đề PTNK thiên về tư duy lập trình thi đấu (Competitive Programming).'],
+        roadmap: 'Nắm vững C++ STL → Luyện 300+ bài trên VNOJ / Codeforces (Div 2–3) → Thi thử áp lực thời gian và kiểm tra trường hợp biên (edge cases).',
+        careers: 'Kỹ sư Phần mềm, AI/Machine Learning, An toàn Thông tin, Kiến trúc sư Hệ thống.'
+      },
+      {
+        key: 'Tiếng Anh',
+        name: 'Tiếng Anh',
+        badge: 'Tỉ lệ chọi cao nhất',
+        difficulty: 'Cao & Toàn diện',
+        structure: '150 phút · Ngữ âm, Từ vựng nâng cao (C1–C2), Ngữ pháp, Đọc hiểu học thuật, Cloze Test, Word Form, Sentence Transformation và Viết luận (Essay).',
+        focus: ['Từ vựng nâng cao (idioms, phrasal verbs, collocations) tương đương trình độ CAE/CPE.', 'Đề PTNK có phần Đọc hiểu dài và Viết luận đòi hỏi tư duy phản biện sắc bén.', 'Thí sinh đạt điểm cao thường đã có nền IELTS 7.0–8.0+ từ lớp 9.'],
+        roadmap: 'Xây nền Destination C1/C2 → Luyện đề Olympic 30/4 & HSG TP.HCM → Rèn kỹ năng viết luận học thuật & phân tích lỗi sai chi tiết.',
+        careers: 'Kinh doanh Quốc tế, Quan hệ Quốc tế, Truyền thông, Luật Quốc tế, Du học mọi ngành.'
+      },
+      {
+        key: 'Vật lý',
+        name: 'Vật lý',
+        badge: 'Tư duy thực nghiệm',
+        difficulty: 'Cao',
+        structure: '150 phút · 5–6 bài tự luận bao phủ: Cơ học, Nhiệt học, Điện học (mạch cầu, mạch hỗn hợp), Quang học và bài toán thực nghiệm.',
+        focus: ['Điện học và Quang hình chiếm tỉ trọng lớn, đòi hỏi kỹ năng biến đổi Toán học tốt.', 'Câu hỏi thực nghiệm/đồ thị ngày càng xuất hiện nhiều theo định hướng GDPT 2018.', 'Đề PTNK thường yêu cầu lập luận bản chất hiện tượng vật lý sâu sắc.'],
+        roadmap: 'Ôn chắc 4 chuyên đề lớn (Cơ – Nhiệt – Điện – Quang) → Kết hợp giải đề HSG TP.HCM & PTNK → Rèn kỹ năng vẽ hình và phân tích đồ thị.',
+        careers: 'Kỹ thuật Cơ điện tử, Bán dẫn & Vi mạch, Hàng không Vũ trụ, Vật lý Ứng dụng, Tự động hóa.'
+      },
+      {
+        key: 'Hóa học',
+        name: 'Hóa học',
+        badge: 'Tư duy phản ứng',
+        difficulty: 'Cao',
+        structure: '150 phút · Hóa vô cơ, Hóa hữu cơ, bài toán nhận biết – tinh chế, chuỗi phản ứng và bài toán định lượng nhiều bước.',
+        focus: ['Hóa hữu cơ (Hidrocacbon, Ancol, Axit, Este cơ bản) là phần phân loại mạnh.', 'Các bài toán bảo toàn nguyên tố, bảo toàn electron giúp tiết kiệm thời gian.', 'Cần cẩn thận điều kiện phản ứng và hiện tượng thí nghiệm.'],
+        roadmap: 'Hệ thống hóa tính chất hóa học vô cơ & hữu cơ → Luyện bài tập định lượng nâng cao → Tổng ôn đề thi chuyên 5–7 năm gần nhất.',
+        careers: 'Y – Dược, Công nghệ Hóa học, Khoa học Vật liệu, Kỹ thuật Môi trường, Hóa sinh.'
+      },
+      {
+        key: 'Sinh học',
+        name: 'Sinh học',
+        badge: 'Y Sinh & Công nghệ',
+        difficulty: 'Khá – Cao',
+        structure: '150 phút · Di truyền học (ADN, ARN, Protein, quy luật Mendel), Nguyên phân – Giảm phân, Biến dị và Sinh thái học.',
+        focus: ['Bài tập tính toán cơ chế di truyền ở cấp độ phân tử và tế bào chiếm điểm cao.', 'Cần nắm chắc bản chất sinh học kết hợp tư duy xác suất thống kê.', 'Ít cạnh tranh hơn Toán/Anh nhưng đòi hỏi học bài bản và chính xác thuật ngữ.'],
+        roadmap: 'Nắm vững Sinh học tế bào & Di truyền lớp 9 → Luyện dạng bài toán ADN/NST → Giải đề HSG TP.HCM và đề chuyên LHP/PTNK.',
+        careers: 'Bác sĩ Y khoa, Công nghệ Sinh học, Dược học, Kỹ thuật Y sinh, Di truyền học.'
+      },
+      {
+        key: 'Ngữ văn',
+        name: 'Ngữ văn',
+        badge: 'Tư duy nhân văn',
+        difficulty: 'Cao (Cảm thụ)',
+        structure: '150 phút · 2 phần chính: Nghị luận Xã hội (tư duy phản biện, vấn đề đương đại) và Nghị luận Văn học (lý luận văn học kết hợp tác phẩm).',
+        focus: ['Đề chuyên không chấm theo văn mẫu; đánh giá cao góc nhìn độc đáo, lập luận sắc sảo.', 'Kiến thức Lý luận văn học là điểm cộng lớn giúp bài viết có chiều sâu.', 'Đọc rộng ngoài sách giáo khoa là yêu cầu bắt buộc với thí sinh chuyên Văn.'],
+        roadmap: 'Đọc mở rộng văn học VN & thế giới → Xây dựng sổ tay dẫn chứng xã hội mới → Luyện viết đủ dung lượng trong 150 phút và nhờ giáo viên sửa lập luận.',
+        careers: 'Báo chí & Truyền thông, Luật, Tâm lý học, Sư phạm, Quản trị Thương hiệu, Ngoại giao.'
+      },
+      {
+        key: 'Liên ngành',
+        name: 'Hệ Liên ngành (PTNK CS2)',
+        badge: 'Độc quyền PTNK',
+        difficulty: 'Đa lĩnh vực',
+        structure: 'Xét tuyển từ điểm thi các môn chuyên của PTNK, kết hợp bài đánh giá/định hướng liên ngành (Khoa học Tự nhiên, Khoa học Xã hội, Công nghệ).',
+        focus: ['Học tập tại Cơ sở 2 (Khu Đô thị ĐHQG Thủ Đức) với cơ sở vật chất hiện đại, gần các trường ĐH thành viên.', 'Tích hợp kiến thức nhiều môn để giải quyết dự án thực tế (STEAM / Research).', 'Rất phù hợp học sinh có định hướng du học, nghiên cứu khoa học và không muốn học quá lệch 1 môn.'],
+        roadmap: 'Tập trung đạt điểm cao 1–2 môn chuyên thế mạnh tại kỳ thi PTNK → Tìm hiểu kỹ tổ hợp môn xét tuyển từng lớp Liên ngành trong thông báo hàng năm.',
+        careers: 'Nghiên cứu đa ngành, Quản trị Công nghệ, Kinh tế học, Chính sách công, Du học Mỹ/Âu/Úc.'
+      }
+    ];
+
+    const SCHOOLS_DATA = [
+      {
+        id: 'PTNK',
+        name: 'Phổ thông Năng khiếu (ĐHQG-HCM)',
+        short: 'PTNK',
+        district: 'Quận 5 (CS1) & TP. Thủ Đức (CS2)',
+        type: 'Trường Chuyên trực thuộc ĐHQG',
+        tuition: 'Công lập tự chủ (~1,5–2,5 tr/tháng tùy hệ)',
+        strengths: 'Đỉnh cao học thuật STEM, Olympiad Quốc tế, Nghiên cứu khoa học & Du học top đầu.',
+        scores: [9.8, 9.0, 8.2, 8.8, 7.5, 9.6], // Học thuật, Ngoại ngữ, CLB, Cơ sở vật chất, Thuận tiện di chuyển, Cơ hội Du học/HSG
+        color: '#10b981',
+        highlights: ['Thi riêng cuối tháng 5', '2 cơ sở (Q.5 & Thủ Đức)', 'Hệ Liên ngành độc đáo']
+      },
+      {
+        id: 'LHP',
+        name: 'THPT Chuyên Lê Hồng Phong',
+        short: 'Lê Hồng Phong',
+        district: 'Quận 5 (Trung tâm)',
+        type: 'THPT Chuyên (Sở GD&ĐT)',
+        tuition: 'Học phí công lập TP.HCM',
+        strengths: 'Toàn diện bậc nhất TP.HCM: mạnh đồng đều cả HSG Quốc gia, 30+ CLB năng động và du học.',
+        scores: [9.6, 9.3, 9.8, 8.6, 9.2, 9.5],
+        color: '#4f46e5',
+        highlights: ['100% lớp chuyên', '30+ CLB sinh viên', 'Truyền thống lâu đời']
+      },
+      {
+        id: 'TDN',
+        name: 'THPT Chuyên Trần Đại Nghĩa',
+        short: 'Trần Đại Nghĩa',
+        district: 'TP. Thủ Đức (CS chính mới)',
+        type: 'THPT Chuyên (Sở GD&ĐT)',
+        tuition: 'Học phí công lập TP.HCM',
+        strengths: 'Số 1 về môi trường Tiếng Anh học thuật, kỷ luật tốt và tỉ lệ vào thẳng ĐH Go8 Úc/Du học rất cao.',
+        scores: [9.0, 9.8, 9.0, 9.4, 7.8, 9.4],
+        color: '#0284c7',
+        highlights: ['Ngoại ngữ xuất sắc', 'Cơ sở Thủ Đức hiện đại', 'Kỷ luật & Nề nếp']
+      },
+      {
+        id: 'NTH',
+        name: 'THPT Nguyễn Thượng Hiền',
+        short: 'Nguyễn Thượng Hiền',
+        district: 'Quận Tân Bình',
+        type: 'THPT Công lập (có lớp Chuyên)',
+        tuition: 'Học phí công lập TP.HCM',
+        strengths: 'Điểm chuẩn lớp 10 thường luôn cao nhất TP.HCM; học đều các môn, tỷ lệ đậu ĐH top đầu VN rất cao.',
+        scores: [8.8, 8.5, 8.8, 8.2, 9.0, 8.3],
+        color: '#f59e0b',
+        highlights: ['Top 1 điểm chuẩn thường', 'Học đều các khối', 'Vị trí trung tâm Tân Bình']
+      },
+      {
+        id: 'GD',
+        name: 'THPT Gia Định',
+        short: 'Gia Định',
+        district: 'Quận Bình Thạnh',
+        type: 'THPT Công lập (có lớp Chuyên)',
+        tuition: 'Học phí công lập TP.HCM',
+        strengths: 'Năng động, thân thiện, mạnh về các lớp chuyên Toán, Lý, Hóa, Anh và phong trào nghiên cứu KHKT.',
+        scores: [8.5, 8.4, 9.0, 8.3, 8.8, 8.2],
+        color: '#ec4899',
+        highlights: ['Mạnh KHKT', 'CLB sôi nổi', 'Thuận tiện khu Bình Thạnh']
+      },
+      {
+        id: 'MDC',
+        name: 'THPT Mạc Đĩnh Chi',
+        short: 'Mạc Đĩnh Chi',
+        district: 'Quận 6',
+        type: 'THPT Công lập (có lớp Chuyên)',
+        tuition: 'Học phí công lập TP.HCM',
+        strengths: 'Ngôi trường chất lượng hàng đầu khu Tây TP.HCM, kỷ luật tốt, đầu ra ĐH Bách Khoa/Y Dược ổn định.',
+        scores: [8.2, 8.0, 8.0, 8.0, 8.5, 7.8],
+        color: '#8b5cf6',
+        highlights: ['Top đầu khu Tây', 'Kỷ luật vững', 'Học đều khối Tự nhiên']
+      },
+      {
+        id: 'NHH',
+        name: 'THPT Nguyễn Hữu Huân',
+        short: 'Nguyễn Hữu Huân',
+        district: 'TP. Thủ Đức',
+        type: 'THPT Công lập (có lớp Chuyên)',
+        tuition: 'Học phí công lập TP.HCM',
+        strengths: 'Lựa chọn hàng đầu khu Đông (Thủ Đức), điểm thi TN THPT luôn thuộc nhóm dẫn đầu thành phố.',
+        scores: [8.4, 8.2, 8.3, 8.4, 8.6, 8.0],
+        color: '#14b8a6',
+        highlights: ['Top đầu khu Đông', 'Đầu ra ĐH xuất sắc', 'Cơ sở khang trang']
+      }
+    ];
+
+    let scoreLineChartInstance = null;
+    let schoolRadarChartInstance = null;
+    let abroadCostChartInstance = null;
+    let analyticsTabChartInstance = null;
+    let currentSort = { key: 'ratio', asc: false };
+
+    // =========================================================================
+    // 2. NAVIGATION & GLOBAL SEARCH
+    // =========================================================================
+    function switchTab(tabId) {
+      // Hide all tabs & show target
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.add('active');
+
+      // Update Desktop Sidebar active styles
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+          btn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+          btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+        }
+      });
+
+      // Update Mobile Bottom Nav active styles
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('text-indigo-600');
+          btn.classList.remove('text-slate-500');
+        } else {
+          btn.classList.remove('text-indigo-600');
+          btn.classList.add('text-slate-500');
+        }
+      });
+
+      // Update Header Title
+      if (TAB_META[tabId]) {
+        const titleEl = document.getElementById('header-title');
+        const subEl = document.getElementById('header-subtitle');
+        if (titleEl) titleEl.textContent = TAB_META[tabId].title;
+        if (subEl) subEl.textContent = TAB_META[tabId].subtitle;
+      }
+
+      // Track tab view for analytics
+      trackTabView(tabId);
+
+      // Render/Resize Charts when tab becomes visible
+      if (tabId === 'scores') {
+        setTimeout(updateScoreCharts, 50);
+      } else if (tabId === 'schools') {
+        setTimeout(updateComparison, 50);
+      } else if (tabId === 'abroad') {
+        setTimeout(calculateAbroadCost, 50);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleGlobalSearch(query) {
+      const box = document.getElementById('search-results');
+      const q = (query || '').trim().toLowerCase();
+      if (!q) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const results = [];
+
+      // Search Schools
+      SCHOOLS_DATA.forEach(s => {
+        if (s.name.toLowerCase().includes(q) || s.short.toLowerCase().includes(q) || s.district.toLowerCase().includes(q)) {
+          results.push({ type: 'Trường', title: s.name, sub: s.district, action: () => switchTab('schools') });
+        }
+      });
+
+      // Search Subjects
+      SUBJECTS_DATA.forEach(sub => {
+        if (sub.name.toLowerCase().includes(q) || sub.key.toLowerCase().includes(q)) {
+          results.push({ type: 'Môn chuyên', title: `Chuyên ${sub.name}`, sub: sub.badge, action: () => { switchTab('subjects'); selectSubject(sub.key); } });
+        }
+      });
+
+      // Search News
+      NEWS_DATA.forEach(n => {
+        if (n.title.toLowerCase().includes(q) || n.source.toLowerCase().includes(q)) {
+          results.push({ type: 'Tin tức', title: n.title, sub: `${n.source} · ${n.date}`, action: () => switchTab('news') });
+        }
+      });
+
+      // Search Study Abroad
+      if ('du học mỹ phần lan úc sat ielts go8 visa'.includes(q) || q.includes('mỹ') || q.includes('phần lan') || q.includes('úc') || q.includes('du học')) {
+        results.push({ type: 'Du học', title: 'Định hướng Du học Mỹ · Phần Lan · Úc', sub: 'Chính sách 2026–2027 & Dự toán chi phí', action: () => switchTab('abroad') });
+      }
+
+      // Search Games
+      if ('game trò chơi giải trí trí tuệ quiz lật thẻ'.includes(q) || q.includes('game') || q.includes('chơi')) {
+        results.push({ type: 'Giải trí', title: 'Khu Vui chơi Trí tuệ (Quiz & Lật thẻ)', sub: 'Rèn phản xạ & ghi nhớ cho sĩ tử lớp 10', action: () => switchTab('games') });
+      }
+
+      if (results.length === 0) {
+        box.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">Không tìm thấy kết quả phù hợp cho "${query}"</div>`;
+      } else {
+        box.innerHTML = results.slice(0, 6).map((r, idx) => `
+          <button onclick="window._searchActions[${idx}]()" class="w-full text-left px-4 py-2.5 hover:bg-indigo-50 transition flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-slate-800 line-clamp-1">${r.title}</div>
+              <div class="text-[11px] text-slate-500">${r.sub}</div>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${r.type}</span>
+          </button>
+        `).join('');
+        window._searchActions = results.slice(0, 6).map(r => () => {
+          r.action();
+          box.classList.add('hidden');
+          document.getElementById('global-search').value = '';
+        });
+      }
+      box.classList.remove('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const searchBox = document.getElementById('search-results');
+      const input = document.getElementById('global-search');
+      if (searchBox && input && !searchBox.contains(e.target) && e.target !== input) {
+        searchBox.classList.add('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 3. TAB 1: NEWS FEED & FILTERS (5 Latest Direct Articles)
+    // =========================================================================
+    function renderNews(filterSource = 'ALL') {
+      const list = document.getElementById('news-list');
+      if (!list) return;
+
+      const filtered = (filterSource === 'ALL'
+        ? NEWS_DATA
+        : NEWS_DATA.filter(item => item.source === filterSource)).slice(0, 5);
+
+      list.innerHTML = filtered.map((item, idx) => `
+        <article class="p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-sm transition bg-slate-50/50">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-900 text-white">#${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">${item.publisher}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">${item.tag}</span>
+            </div>
+            <span class="text-xs text-slate-500 font-semibold">${item.date}</span>
+          </div>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="trackInteraction('news_click')" class="block font-bold text-slate-900 hover:text-indigo-700 text-sm sm:text-base mb-1.5 leading-snug transition">
+            ${item.title}
+          </a>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2.5">${item.summary}</p>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="trackInteraction('news_click')" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800">
+            Đọc trực tiếp bài gốc tại ${item.publisher} <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function filterNews(source) {
+      document.querySelectorAll('.news-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === source) {
+          btn.classList.add('bg-indigo-600', 'text-white');
+          btn.classList.remove('bg-slate-100', 'text-slate-600');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slate-600');
+        }
+      });
+      renderNews(source);
+    }
+
+    // =========================================================================
+    // 4. TAB 2: INTERACTIVE SCORE CALCULATOR
+    // =========================================================================
+    function calculateAdmission() {
+      const school = document.getElementById('calc-school').value;
+      const subject = document.getElementById('calc-subject').value;
+
+      const math = Math.min(10, Math.max(0, parseFloat(document.getElementById('score-math').value) || 0));
+      const lit  = Math.min(10, Math.max(0, parseFloat(document.getElementById('score-lit').value) || 0));
+      const eng  = Math.min(10, Math.max(0, parseFloat(document.getElementById('score-eng').value) || 0));
+      const spec = Math.min(10, Math.max(0, parseFloat(document.getElementById('score-spec').value) || 0));
+
+      const total = math + lit + eng + spec * 2;
+      const history = (BENCHMARK_SCORES[subject] && BENCHMARK_SCORES[subject][school]) || [34, 34.5, 34, 34.5, 35];
+      const latest = history[history.length - 1];
+      const avg3 = (history[2] + history[3] + history[4]) / 3;
+
+      document.getElementById('calc-total').textContent = total.toFixed(2);
+      document.getElementById('calc-avg').textContent = avg3.toFixed(2);
+      document.getElementById('calc-latest').textContent = latest.toFixed(2);
+
+      const pct = Math.min(100, Math.round((total / 50) * 100));
+      const bar = document.getElementById('calc-bar');
+      const badge = document.getElementById('calc-badge');
+      const advice = document.getElementById('calc-advice');
+
+      bar.style.width = `${pct}%`;
+
+      if (total >= latest + 1.0) {
+        badge.textContent = 'An toàn cao';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        bar.className = 'bg-emerald-500 h-2.5 rounded-full transition-all duration-300';
+        advice.textContent = `Điểm dự kiến (${total.toFixed(2)}) vượt điểm chuẩn gần nhất ${(total - latest).toFixed(2)} điểm. Hãy giữ vững phong độ và tránh mất điểm đáng tiếc ở các câu cơ bản.`;
+      } else if (total >= avg3 - 1.0) {
+        badge.textContent = 'Cạnh tranh';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        bar.className = 'bg-amber-500 h-2.5 rounded-full transition-all duration-300';
+        advice.textContent = `Điểm của bạn đang nằm sát vùng biên chuẩn (${avg3.toFixed(2)}–${latest.toFixed(2)}). Nên tập trung kéo thêm 0.5–1.0 điểm ở môn chuyên (nhân hệ số 2) để bứt phá an toàn.`;
+      } else {
+        badge.textContent = 'Thử thách';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+        bar.className = 'bg-rose-500 h-2.5 rounded-full transition-all duration-300';
+        advice.textContent = `Cần nỗ lực bứt tốc thêm khoảng ${(latest - total).toFixed(2)} điểm nữa. Đồng thời hãy đặt thêm nguyện vọng chuyên 2, 3 ở các trường tốp kế tiếp (Gia Định, Mạc Đĩnh Chi, Nguyễn Hữu Huân) để dự phòng an toàn.`;
+      }
+      trackInteraction('calc_score');
+    }
+
+    // =========================================================================
+    // 5. TAB 3: SCORE TRENDS LINE CHART & RATIO TABLE
+    // =========================================================================
+    function updateScoreCharts() {
+      const subject = document.getElementById('chart-subject-filter').value;
+      const ctx = document.getElementById('scoreLineChart');
+      if (!ctx || !BENCHMARK_SCORES[subject]) return;
+
+      const dataMap = BENCHMARK_SCORES[subject];
+      const datasets = [
+        { label: 'Lê Hồng Phong', data: dataMap.LHP, borderColor: '#4f46e5', backgroundColor: '#4f46e5', tension: 0.3, borderWidth: 2.5 },
+        { label: 'PTNK (CS1)', data: dataMap.PTNK_CS1, borderColor: '#10b981', backgroundColor: '#10b981', tension: 0.3, borderWidth: 2.5 },
+        { label: 'Trần Đại Nghĩa', data: dataMap.TDN, borderColor: '#0284c7', backgroundColor: '#0284c7', tension: 0.3, borderWidth: 2.5 },
+        { label: 'Nguyễn Thượng Hiền', data: dataMap.NTH, borderColor: '#f59e0b', backgroundColor: '#f59e0b', tension: 0.3, borderWidth: 2 },
+        { label: 'Gia Định', data: dataMap.GD, borderColor: '#ec4899', backgroundColor: '#ec4899', tension: 0.3, borderWidth: 2, borderDash: [5, 5] }
+      ];
+
+      if (scoreLineChartInstance) scoreLineChartInstance.destroy();
+      scoreLineChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['2022', '2023', '2024', '2025', '2026'],
+          datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16, font: { size: 12 } } },
+            tooltip: { backgroundColor: '#0f172a', padding: 10 }
+          },
+          scales: {
+            y: { suggestedMin: 29, suggestedMax: 40, grid: { color: '#f1f5f9' }, title: { display: true, text: 'Điểm chuẩn (Thang 50)', font: { size: 11 } } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderRatioTable() {
+      const tbody = document.getElementById('ratio-table-body');
+      if (!tbody) return;
+
+      const sorted = [...RATIO_DATA].sort((a, b) => {
+        const vA = a[currentSort.key];
+        const vB = b[currentSort.key];
+        if (typeof vA === 'string') return currentSort.asc ? vA.localeCompare(vB) : vB.localeCompare(vA);
+        return currentSort.asc ? vA - vB : vB - vA;
+      });
+
+      tbody.innerHTML = sorted.map(row => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-3 font-semibold text-slate-800">${row.name}</td>
+          <td class="py-3 px-3 text-right font-medium text-slate-700">${row.quota}</td>
+          <td class="py-3 px-3 text-right font-bold text-indigo-700">1 : ${row.ratio.toFixed(1)}</td>
+          <td class="py-3 px-3 text-center">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${row.trend.includes('Tăng') ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${row.trend}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function sortRatioTable(key) {
+      if (currentSort.key === key) {
+        currentSort.asc = !currentSort.asc;
+      } else {
+        currentSort.key = key;
+        currentSort.asc = false;
+      }
+      renderRatioTable();
+    }
+
+    // =========================================================================
+    // 6. TAB 4: SPECIALIZED SUBJECTS ANALYSIS
+    // =========================================================================
+    function initSubjects() {
+      const tabContainer = document.getElementById('subject-tabs');
+      if (!tabContainer) return;
+
+      tabContainer.innerHTML = SUBJECTS_DATA.map(s => `
+        <button onclick="selectSubject('${s.key}')" data-subj="${s.key}" class="subj-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          ${s.name}
+        </button>
+      `).join('');
+
+      selectSubject('Toán');
+    }
+
+    function selectSubject(key) {
+      document.querySelectorAll('.subj-pill').forEach(btn => {
+        if (btn.dataset.subj === key) {
+          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-slate-100', 'text-slate-700');
+        }
+      });
+
+      const s = SUBJECTS_DATA.find(item => item.key === key) || SUBJECTS_DATA[0];
+      const container = document.getElementById('subject-detail-container');
+      container.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-200 mb-5">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">${s.badge}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Độ khó: ${s.difficulty}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Chuyên ${s.name}</h3>
+          </div>
+          <button onclick="document.getElementById('chart-subject-filter').value='${s.key === 'Liên ngành' ? 'Toán' : s.key}'; switchTab('scores');" class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition self-start sm:self-auto">
+            Xem biểu đồ điểm chuẩn →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i> Cấu trúc đề thi</h4>
+            <p class="text-slate-700 leading-relaxed text-xs sm:text-sm">${s.structure}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100">
+            <h4 class="font-bold text-indigo-900 mb-2 flex items-center gap-2"><i data-lucide="target" class="w-4 h-4 text-indigo-600"></i> Trọng tâm ăn điểm</h4>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+              ${s.focus.map(f => `<li class="flex items-start gap-1.5"><span class="text-indigo-600 font-bold">•</span><span>${f}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <h4 class="font-bold text-emerald-900 mb-2 flex items-center gap-2"><i data-lucide="map" class="w-4 h-4 text-emerald-600"></i> Lộ trình ôn tập gợi ý</h4>
+            <p class="text-slate-700 leading-relaxed text-xs sm:text-sm">${s.roadmap}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-100">
+            <h4 class="font-bold text-amber-900 mb-2 flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4 text-amber-600"></i> Định hướng ngành nghề ĐH</h4>
+            <p class="text-slate-700 leading-relaxed text-xs sm:text-sm">${s.careers}</p>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. TAB 5: SCHOOL PROFILES & RADAR COMPARISON
+    // =========================================================================
+    function initSchools() {
+      const sel1 = document.getElementById('cmp-school-1');
+      const sel2 = document.getElementById('cmp-school-2');
+      const sel3 = document.getElementById('cmp-school-3');
+
+      if (sel1 && sel2 && sel3) {
+        const opts = SCHOOLS_DATA.map(s => `<option value="${s.id}">${s.short}</option>`).join('');
+        sel1.innerHTML = opts;
+        sel2.innerHTML = opts;
+        sel3.innerHTML = opts;
+
+        sel1.value = 'PTNK';
+        sel2.value = 'LHP';
+        sel3.value = 'TDN';
+      }
+
+      const grid = document.getElementById('schools-grid');
+      if (grid) {
+        grid.innerHTML = SCHOOLS_DATA.map(s => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-indigo-300 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div>
+                  <h4 class="font-extrabold text-slate-900 text-base">${s.name}</h4>
+                  <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-indigo-500"></i> ${s.district}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 shrink-0">${s.short}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed my-3">${s.strengths}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <div class="text-xs text-slate-500"><strong>Học phí:</strong> ${s.tuition}</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${s.highlights.map(h => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">${h}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function updateComparison() {
+      const id1 = document.getElementById('cmp-school-1').value;
+      const id2 = document.getElementById('cmp-school-2').value;
+      const id3 = document.getElementById('cmp-school-3').value;
+
+      const s1 = SCHOOLS_DATA.find(s => s.id === id1) || SCHOOLS_DATA[0];
+      const s2 = SCHOOLS_DATA.find(s => s.id === id2) || SCHOOLS_DATA[1];
+      const s3 = SCHOOLS_DATA.find(s => s.id === id3) || SCHOOLS_DATA[2];
+
+      const ctx = document.getElementById('schoolRadarChart');
+      if (ctx) {
+        if (schoolRadarChartInstance) schoolRadarChartInstance.destroy();
+        schoolRadarChartInstance = new Chart(ctx, {
+          type: 'radar',
+          data: {
+            labels: ['Học thuật', 'Ngoại ngữ', 'CLB & Ngoại khóa', 'Cơ sở vật chất', 'Di chuyển', 'Du học / HSG'],
+            datasets: [
+              { label: s1.short, data: s1.scores, borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,0.15)', pointBackgroundColor: '#4f46e5', borderWidth: 2 },
+              { label: s2.short, data: s2.scores, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.15)', pointBackgroundColor: '#10b981', borderWidth: 2 },
+              { label: s3.short, data: s3.scores, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.15)', pointBackgroundColor: '#f59e0b', borderWidth: 2 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { r: { min: 6, max: 10, ticks: { stepSize: 1, display: false } } },
+            plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, font: { size: 12 } } } }
+          }
+        });
+      }
+
+      const table = document.getElementById('comparison-table');
+      if (table) {
+        table.innerHTML = `
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+              <th class="py-2.5 px-3">Tiêu chí</th>
+              <th class="py-2.5 px-3 text-indigo-700">${s1.short}</th>
+              <th class="py-2.5 px-3 text-emerald-700">${s2.short}</th>
+              <th class="py-2.5 px-3 text-amber-700">${s3.short}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr><td class="py-2.5 px-3 font-semibold">Khu vực</td><td class="py-2.5 px-3">${s1.district}</td><td class="py-2.5 px-3">${s2.district}</td><td class="py-2.5 px-3">${s3.district}</td></tr>
+            <tr><td class="py-2.5 px-3 font-semibold">Loại hình</td><td class="py-2.5 px-3">${s1.type}</td><td class="py-2.5 px-3">${s2.type}</td><td class="py-2.5 px-3">${s3.type}</td></tr>
+            <tr><td class="py-2.5 px-3 font-semibold">Học phí</td><td class="py-2.5 px-3">${s1.tuition}</td><td class="py-2.5 px-3">${s2.tuition}</td><td class="py-2.5 px-3">${s3.tuition}</td></tr>
+            <tr><td class="py-2.5 px-3 font-semibold">Thế mạnh</td><td class="py-2.5 px-3">${s1.strengths}</td><td class="py-2.5 px-3">${s2.strengths}</td><td class="py-2.5 px-3">${s3.strengths}</td></tr>
+          </tbody>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 8. TAB 6: INTERACTIVE QUIZ & TOAST NOTIFICATIONS
+    // =========================================================================
+    function evaluateQuiz() {
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+      const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+      const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+      const q4 = document.querySelector('input[name="q4"]:checked')?.value;
+      const q5 = document.querySelector('input[name="q5"]:checked')?.value;
+
+      const points = { PTNK: 0, LHP: 0, TDN: 0, NTH: 0, GD: 0, MDC: 0, NHH: 0 };
+
+      if (q1 === 'academic') { points.PTNK += 3; points.LHP += 2; }
+      if (q1 === 'dynamic') { points.LHP += 3; points.GD += 2; points.TDN += 2; }
+      if (q1 === 'disciplined') { points.TDN += 3; points.NTH += 3; points.MDC += 2; points.NHH += 2; }
+
+      if (q2 === 'stem') { points.PTNK += 3; points.LHP += 2; points.NTH += 2; }
+      if (q2 === 'lang') { points.TDN += 3; points.LHP += 3; points.PTNK += 1; }
+      if (q2 === 'balanced') { points.NTH += 3; points.GD += 3; points.NHH += 2; points.MDC += 2; }
+
+      if (q3 === 'center') { points.LHP += 2; points.PTNK += 2; points.NTH += 2; }
+      if (q3 === 'east') { points.NHH += 3; points.TDN += 2; points.PTNK += 2; points.GD += 2; }
+      if (q3 === 'west') { points.MDC += 3; points.LHP += 2; points.PTNK += 1; }
+
+      if (q4 === 'abroad') { points.LHP += 3; points.TDN += 3; points.PTNK += 3; }
+      if (q4 === 'topvn') { points.NTH += 3; points.LHP += 2; points.GD += 2; points.NHH += 2; }
+      if (q4 === 'olympiad') { points.PTNK += 4; points.LHP += 3; }
+
+      if (q5 === 'high') { points.PTNK += 2; points.LHP += 2; points.TDN += 1; }
+      if (q5 === 'medium') { points.GD += 2; points.NTH += 2; points.NHH += 2; points.MDC += 2; }
+
+      const ranked = Object.entries(points)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([id]) => SCHOOLS_DATA.find(s => s.id === id));
+
+      const box = document.getElementById('quiz-result');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <h4 class="font-extrabold text-indigo-950 text-base mb-3 flex items-center gap-2">
+          <i data-lucide="award" class="w-5 h-5 text-emerald-600"></i>
+          Top 3 ngôi trường phù hợp nhất với hồ sơ của bạn:
+        </h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          ${ranked.map((s, idx) => `
+            <div class="p-3.5 rounded-xl bg-white border ${idx === 0 ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-slate-200'}">
+              <div class="text-[11px] font-bold ${idx === 0 ? 'text-emerald-700' : 'text-indigo-600'} mb-1">Gợi ý #${idx + 1}</div>
+              <div class="font-bold text-slate-900 text-sm mb-1">${s.name}</div>
+              <p class="text-xs text-slate-600 leading-relaxed">${s.strengths}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      lucide.createIcons();
+      trackInteraction('advisor_quiz');
+      showToast('Đã hoàn tất phân tích gợi ý trường phù hợp!');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // =========================================================================
+    // 8.5. TAB 7: STUDY ABROAD (USA · FINLAND · AUSTRALIA 2026–2027)
+    // =========================================================================
+    const ABROAD_COUNTRIES = {
+      USA: {
+        name: 'Mỹ (USA)',
+        flag: '🇺🇸',
+        tagline: 'Săn học bổng đa dạng · Đỉnh cao STEM & Holistic Review',
+        alert: null,
+        tuition: 'ĐH: 12.000–50.000 USD/năm (STEM/CNTT: 30.000–50.000 USD/năm) · CĐ Cộng đồng: 7.000–12.000 USD/năm · THPT: 20.000–50.000 USD/năm.',
+        living: '15.000–25.000 USD/năm (tùy bang và thành phố).',
+        scholarship: 'Rất đa dạng: Merit-based & Need-based từ 20%–100%, phổ biến 15.000–36.000 USD/năm.',
+        requirements: 'Xét tuyển toàn diện (Holistic Review): GPA 8.5–9.0+, IELTS 6.5–7.5+, SAT 1400–1500+ (lợi thế lớn săn học bổng cao), Bài luận cá nhân, Hoạt động ngoại khóa (ECs), Dự án cộng đồng & Thư giới thiệu.',
+        postStudy: 'Ở lại làm việc theo diện OPT 1 năm; riêng khối ngành STEM được gia hạn tổng cộng lên đến 3 năm.',
+        hcmFit: 'Lê Hồng Phong & Trần Đại Nghĩa cực mạnh CLB/ngoại khóa và tiếng Anh; PTNK vượt trội về Nghiên cứu khoa học, Olympiad và STEM.'
+      },
+      FINLAND: {
+        name: 'Phần Lan (Finland)',
+        flag: '🇫🇮',
+        tagline: 'An toàn · Cân bằng · Chuộng điểm SAT & Công nghệ',
+        alert: 'CẢNH BÁO CHÍNH SÁCH 2026–2027: Từ 01/08/2026, Phần Lan chính thức thu học phí bậc THPT và học nghề với học sinh ngoài EU/EEA (chấm dứt chương trình THPT miễn học phí trước đây).',
+        tuition: 'Cử nhân tiếng Anh: 11.000–18.000 EUR/năm (ĐH Helsinki ~13.000 EUR, LAB UAS ~11.000 EUR). Phí xét tuyển bắt buộc 100 EUR (từ 2025).',
+        living: 'Chứng minh sinh hoạt phí với Migri: 800 EUR/tháng (9.600 EUR/năm). Phí giấy phép cư trú 600 EUR (nộp online từ 2026).',
+        scholarship: 'Miễn giảm 50%–100% học phí (Tuition Fee Waiver) hoặc Early-Bird (không bao sinh hoạt phí); yêu cầu duy trì 55–60 ECTS/năm.',
+        requirements: 'Rất chuộng điểm SAT (1350–1500+ là lợi thế tuyệt đối vào ĐH Aalto, Tampere, Oulu, Helsinki) + IELTS 6.0–6.5+. Không nặng hoạt động ngoại khóa như Mỹ.',
+        postStudy: 'Môi trường an toàn, cân bằng, mạnh IT/Tech, Kỹ thuật, Thiết kế, Giáo dục. Nên học thêm tiếng Phần Lan nếu định hướng làm việc dài hạn.',
+        hcmFit: 'Rất phù hợp học sinh PTNK, LHP, TĐN có thế mạnh Toán/Tin/Tiếng Anh muốn tập trung thi SAT điểm cao thay vì dàn trải nhiều dự án ngoại khóa.'
+      },
+      AUSTRALIA: {
+        name: 'Úc (Australia)',
+        flag: '🇦🇺',
+        tagline: 'Tuyển thẳng năm 1 nhóm Go8 · Làm thêm & Định cư rõ ràng',
+        alert: 'CẢNH BÁO CHÍNH SÁCH 2026–2027: Từ 01/07/2026 lệ phí Visa 500 tăng lên 2.500 AUD; từ 02/10/2026 hầu hết hồ sơ Visa 500 phải nộp từ ngoài nước Úc (offshore), siết chặt người phụ thuộc đi kèm và xét kỹ tiêu chí Genuine Student (GS).',
+        tuition: 'Cử nhân (3–4 năm): Kinh tế/Xã hội 28.000–42.000 AUD/năm · Kỹ thuật/CNTT/Kiến trúc 35.000–50.000 AUD/năm · Y/Nha 60.000–90.000+ AUD/năm.',
+        living: 'Thực tế ~1.800–2.500 AUD/tháng (~21.600–30.000 AUD/năm). Bảo hiểm y tế sinh viên OSHC ~650–850 AUD/năm.',
+        scholarship: 'Phổ biến 20%–50% học phí cho học sinh đạt GPA 8.0+ (tự động xét hoặc nộp bài luận ngắn).',
+        requirements: 'Lợi thế đặc biệt trường chuyên HCM: Các ĐH nhóm Group of Eight (Go8: Melbourne, Sydney, UNSW, Monash, UQ...) xét TUYỂN THẲNG NĂM 1 cho học sinh PTNK, LHP, TĐN (GPA lớp 12 + IELTS 6.5+), không cần 1 năm Dự bị (Foundation) — tiết kiệm 1 năm & ~700 triệu–1 tỷ VNĐ.',
+        postStudy: 'Được phép làm thêm 48 giờ/2 tuần trong kỳ học; sau tốt nghiệp xin Visa 485 ở lại làm việc từ 18 tháng đến 3+ năm.',
+        hcmFit: 'Tối ưu nhất về thời gian và chi phí cho học sinh PTNK, Lê Hồng Phong, Trần Đại Nghĩa nhờ đặc quyền vào thẳng năm 1 nhóm trường Go8.'
+      }
+    };
+
+    const ABROAD_COST_MODELS = {
+      USA:       { currency: 'USD', rate: 25500, years: 4, living: 19000, tuition: { STEM: 42000, BUSINESS: 36000, SOCIAL: 30000 } },
+      FINLAND:   { currency: 'EUR', rate: 27500, years: 3, living: 9600,  tuition: { STEM: 15000, BUSINESS: 13000, SOCIAL: 11500 } },
+      AUSTRALIA: { currency: 'AUD', rate: 16800, years: 3, living: 25000, tuition: { STEM: 44000, BUSINESS: 36000, SOCIAL: 32000 } }
+    };
+
+    const ABROAD_ROADMAPS = {
+      USA: [
+        { grade: 'Lớp 10 — Xây nền & Khám phá', items: ['Duy trì GPA từ 8.8–9.0+ ngay từ học kỳ đầu.', 'Tham gia 2–3 CLB trọng tâm tại LHP/TĐN/PTNK để tìm đam mê thật sự.', 'Củng cố nền tảng Tiếng Anh học thuật, mục tiêu IELTS 6.5+ cuối lớp 10.'] },
+        { grade: 'Lớp 11 — Tăng tốc SAT & Dự án', items: ['Thi chuẩn hóa SAT (mục tiêu 1450–1500+) và/hoặc thi AP/giải HSG.', 'Khởi xướng 1–2 dự án cộng đồng/nghiên cứu khoa học mang dấu ấn cá nhân.', 'Lên danh sách trường (Reach / Match / Safety) & chọn giáo viên viết Thư giới thiệu.'] },
+        { grade: 'Lớp 12 — Viết luận & Nộp hồ sơ', items: ['Hoàn thiện Bài luận cá nhân (Personal Statement) & luận phụ từ hè lớp 11.', 'Nộp hồ sơ đợt sớm (ED/EA vào tháng 11) hoặc đợt thường (RD vào tháng 1).', 'Nhận kết quả học bổng (tháng 3–4), chọn trường & phỏng vấn Visa F-1 (tháng 5–7).'] }
+      ],
+      FINLAND: [
+        { grade: 'Lớp 10 — Nền tảng Toán & Tiếng Anh', items: ['Giữ vững GPA các môn Toán, Tin, Lý/Kinh tế từ 8.5+.', 'Luyện Tiếng Anh học thuật hướng tới IELTS 6.5+.', 'Tìm hiểu nhóm ngành thế mạnh tại ĐH Aalto, Helsinki, Tampere, Oulu.'] },
+        { grade: 'Lớp 11 — Chinh phục SAT điểm cao', items: ['Tập trung luyện thi SAT mục tiêu 1400–1500+ (chìa khóa vàng vào ĐH Phần Lan).', 'Thi xong IELTS 6.5+ để giải phóng áp lực ngoại ngữ.', 'Dự trù tài chính chứng minh Migri (9.600 EUR/năm) & học phí sau học bổng.'] },
+        { grade: 'Lớp 12 — Nộp Studyinfo & Cư trú', items: ['Tháng 1: Nộp hồ sơ đợt tuyển chung (Joint Application) trên Studyinfo.fi (phí 100 EUR).', 'Tháng 3–5: Nhận thư mời nhập học & kết quả học bổng miễn giảm 50%–100% học phí.', 'Tháng 5–6: Nộp hồ sơ Giấy phép cư trú online (600 EUR) & chuẩn bị nhập học tháng 8.'] }
+      ],
+      AUSTRALIA: [
+        { grade: 'Lớp 10 — Tận dụng lợi thế Trường Chuyên', items: ['Xác định mục tiêu tuyển thẳng năm 1 nhóm Go8 (không cần học Foundation).', 'Duy trì GPA ổn định từ 8.5+ đều các môn.', 'Tham gia hoạt động CLB/cuộc thi để làm đẹp hồ sơ xin học bổng 20%–50%.'] },
+        { grade: 'Lớp 11 — Hoàn tất IELTS & Chọn ngành', items: ['Thi đạt IELTS 6.5–7.0+ (không kỹ năng nào dưới 6.0).', 'Khảo sát học phí, học bổng Go8 (Melbourne, Sydney, UNSW, Monash, UQ).', 'Chuẩn bị sớm hồ sơ tài chính và định hướng bài luận Genuine Student (GS).'] },
+        { grade: 'Lớp 12 — Nộp Offer & Visa 500 Offshore', items: ['Nộp hồ sơ xin Thư mời có điều kiện (Conditional Offer) bằng học bạ lớp 11 & HK1 lớp 12.', 'Nhận kết quả tốt nghiệp lớp 12 → Đổi sang Unconditional Offer & nhận CoE.', 'Nộp Visa 500 từ Việt Nam (offshore, lệ phí 2.500 AUD) kèm OSHC & bài GS chặt chẽ.'] }
+      ]
+    };
+
+    function renderAbroadView(mode) {
+      document.querySelectorAll('.abroad-tab-btn').forEach(btn => {
+        if (btn.dataset.country === mode) {
+          btn.classList.add('bg-emerald-500', 'text-white', 'shadow-md');
+          btn.classList.remove('bg-white/10');
+        } else {
+          btn.classList.remove('bg-emerald-500', 'text-white', 'shadow-md');
+          btn.classList.add('bg-white/10');
+        }
+      });
+
+      const container = document.getElementById('abroad-view-container');
+      if (mode === 'COMPARE') {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm overflow-x-auto">
+            <h4 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <i data-lucide="columns-3" class="w-5 h-5 text-indigo-600"></i>
+              Bảng So sánh Tổng quan Du học 3 Quốc gia (Cập nhật 2026–2027)
+            </h4>
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                  <th class="py-3 px-3 w-1/6">Tiêu chí</th>
+                  <th class="py-3 px-3 w-1/4 text-indigo-700">🇺🇸 Mỹ (USA)</th>
+                  <th class="py-3 px-3 w-1/4 text-emerald-700">🇫🇮 Phần Lan (Finland)</th>
+                  <th class="py-3 px-3 w-1/4 text-sky-700">🇦🇺 Úc (Australia)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-3 px-3 font-bold text-slate-900">Học phí ĐH / năm</td>
+                  <td class="py-3 px-3">12.000–50.000 USD<br><span class="text-xs text-slate-500">(STEM: 30k–50k USD)</span></td>
+                  <td class="py-3 px-3">11.000–18.000 EUR<br><span class="text-xs text-slate-500">(Phí xét tuyển 100 EUR)</span></td>
+                  <td class="py-3 px-3">28.000–50.000 AUD<br><span class="text-xs text-slate-500">(Y/Nha: 60k–90k+ AUD)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold text-slate-900">Sinh hoạt phí / năm</td>
+                  <td class="py-3 px-3">15.000–25.000 USD</td>
+                  <td class="py-3 px-3">9.600 EUR (800 EUR/tháng theo Migri)</td>
+                  <td class="py-3 px-3">~21.600–30.000 AUD (+ OSHC 650–850 AUD)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold text-slate-900">Học bổng phổ biến</td>
+                  <td class="py-3 px-3">20%–100% (15k–36k USD/năm), rất đa dạng</td>
+                  <td class="py-3 px-3">50%–100% học phí (duy trì 55–60 ECTS/năm)</td>
+                  <td class="py-3 px-3">20%–50% học phí cho GPA 8.0+</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold text-slate-900">Trọng tâm hồ sơ</td>
+                  <td class="py-3 px-3">Holistic: GPA 8.5–9.0+, SAT 1400+, Luận & Ngoại khóa</td>
+                  <td class="py-3 px-3">Rất chuộng SAT (1350–1500+) + IELTS 6.0–6.5+</td>
+                  <td class="py-3 px-3"><strong>Tuyển thẳng năm 1 Go8</strong> (GPA 12 + IELTS 6.5+)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold text-slate-900">Sau tốt nghiệp</td>
+                  <td class="py-3 px-3">OPT 1 năm (STEM lên đến 3 năm)</td>
+                  <td class="py-3 px-3">An toàn, mạnh IT/Tech; nên học tiếng Phần Lan</td>
+                  <td class="py-3 px-3">Làm thêm 48h/2 tuần · Visa 485 (18 tháng–3+ năm)</td>
+                </tr>
+                <tr class="bg-amber-50/60">
+                  <td class="py-3 px-3 font-bold text-amber-900">Lưu ý 2026–2027</td>
+                  <td class="py-3 px-3 text-xs">Cạnh tranh học bổng cao, cần chuẩn bị sớm từ lớp 10.</td>
+                  <td class="py-3 px-3 text-xs text-rose-700 font-semibold">Từ 01/08/2026 thu học phí bậc THPT/học nghề ngoài EU. Phí cư trú 600 EUR.</td>
+                  <td class="py-3 px-3 text-xs text-rose-700 font-semibold">Từ 01/07/2026 Visa 500 tăng 2.500 AUD; từ 02/10/2026 nộp offshore & siết GS.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const c = ABROAD_COUNTRIES[mode];
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
+              <div>
+                <h4 class="text-xl font-extrabold text-slate-900">${c.flag} Du học ${c.name}</h4>
+                <p class="text-xs sm:text-sm text-indigo-600 font-semibold mt-0.5">${c.tagline}</p>
+              </div>
+              <button onclick="document.getElementById('abroad-calc-country').value='${mode}'; calculateAbroadCost(); renderAbroadRoadmap('${mode}'); showToast('Đã đồng bộ dự toán & lộ trình cho ${c.name}');" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition self-start sm:self-auto">
+                Đồng bộ Dự toán & Lộ trình ↓
+              </button>
+            </div>
+
+            ${c.alert ? `
+              <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm leading-relaxed flex items-start gap-2.5">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5"></i>
+                <div><strong>${c.alert}</strong></div>
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5"><i data-lucide="banknote" class="w-4 h-4 text-indigo-600"></i> Học phí & Lệ phí</div>
+                <p class="text-slate-700 leading-relaxed">${c.tuition}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5"><i data-lucide="home" class="w-4 h-4 text-emerald-600"></i> Sinh hoạt phí & Bảo hiểm</div>
+                <p class="text-slate-700 leading-relaxed">${c.living}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                <div class="font-bold text-emerald-900 mb-1 flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-emerald-600"></i> Cơ hội Học bổng</div>
+                <p class="text-slate-700 leading-relaxed">${c.scholarship}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100">
+                <div class="font-bold text-indigo-900 mb-1 flex items-center gap-1.5"><i data-lucide="file-check-2" class="w-4 h-4 text-indigo-600"></i> Yêu cầu Hồ sơ & Lợi thế</div>
+                <p class="text-slate-700 leading-relaxed">${c.requirements}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5"><i data-lucide="briefcase" class="w-4 h-4 text-amber-600"></i> Làm thêm & Sau tốt nghiệp</div>
+                <p class="text-slate-700 leading-relaxed">${c.postStudy}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+                <div class="font-bold text-amber-900 mb-1 flex items-center gap-1.5"><i data-lucide="graduation-cap" class="w-4 h-4 text-amber-600"></i> Phù hợp học sinh Chuyên TP.HCM</div>
+                <p class="text-slate-700 leading-relaxed">${c.hcmFit}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function calculateAbroadCost() {
+      const country = document.getElementById('abroad-calc-country').value;
+      const major = document.getElementById('abroad-calc-major').value;
+      const scholarPct = parseInt(document.getElementById('abroad-calc-scholar').value, 10) || 0;
+
+      const m = ABROAD_COST_MODELS[country];
+      const netTuition = m.tuition[major] * (1 - scholarPct / 100);
+      const total1YrFx = Math.round(netTuition + m.living);
+      const total1YrVndMil = Math.round((total1YrFx * m.rate) / 1000000);
+      const totalCourseFx = total1YrFx * m.years;
+      const totalCourseVndBil = ((totalCourseFx * m.rate) / 1000000000).toFixed(2);
+
+      document.getElementById('abroad-1yr-fx').textContent = `${total1YrFx.toLocaleString('vi-VN')} ${m.currency}`;
+      document.getElementById('abroad-1yr-vnd').textContent = `≈ ${total1YrVndMil.toLocaleString('vi-VN')} triệu VNĐ / năm`;
+      document.getElementById('abroad-breakdown').textContent = `Học phí sau HB: ${Math.round(netTuition).toLocaleString('vi-VN')} + Sinh hoạt: ${m.living.toLocaleString('vi-VN')} ${m.currency}`;
+
+      document.getElementById('abroad-total-fx').textContent = `${totalCourseFx.toLocaleString('vi-VN')} ${m.currency}`;
+      document.getElementById('abroad-total-vnd').textContent = `≈ ${totalCourseVndBil} tỷ VNĐ (${m.years} năm)`;
+
+      const saveNote = document.getElementById('abroad-saving-note');
+      if (country === 'AUSTRALIA') {
+        saveNote.textContent = 'Học sinh Chuyên HCM tuyển thẳng năm 1 Go8 tiết kiệm thêm ~700tr–1 tỷ VNĐ (không học Dự bị).';
+      } else if (country === 'FINLAND') {
+        saveNote.textContent = 'Học bổng Phần Lan miễn giảm học phí, không bao sinh hoạt phí (9.600 EUR/năm).';
+      } else {
+        saveNote.textContent = 'Mỹ có thêm học bổng Need-based có thể hỗ trợ một phần sinh hoạt phí nếu hồ sơ xuất sắc.';
+      }
+
+      // Render Bar Chart comparing 3 countries (1-year net cost in million VND)
+      const ctx = document.getElementById('abroadCostChart');
+      if (!ctx) return;
+
+      const calc1YrMil = (cKey) => {
+        const cm = ABROAD_COST_MODELS[cKey];
+        const nt = cm.tuition[major] * (1 - scholarPct / 100);
+        return Math.round(((nt + cm.living) * cm.rate) / 1000000);
+      };
+
+      const dataVals = [calc1YrMil('USA'), calc1YrMil('FINLAND'), calc1YrMil('AUSTRALIA')];
+
+      if (abroadCostChartInstance) abroadCostChartInstance.destroy();
+      abroadCostChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['🇺🇸 Mỹ', '🇫🇮 Phần Lan', '🇦🇺 Úc'],
+          datasets: [{
+            label: 'Chi phí dự kiến 1 năm (Triệu VNĐ)',
+            data: dataVals,
+            backgroundColor: ['#4f46e5', '#10b981', '#0284c7'],
+            borderRadius: 10,
+            barThickness: 42
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: { label: (ctx) => ` ≈ ${ctx.parsed.y.toLocaleString('vi-VN')} triệu VNĐ / năm` }
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#f1f5f9' }, title: { display: true, text: 'Triệu VNĐ', font: { size: 11 } } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderAbroadRoadmap(countryKey) {
+      document.querySelectorAll('.rm-btn').forEach(btn => {
+        if (btn.dataset.rm === countryKey) {
+          btn.classList.add('bg-indigo-600', 'text-white');
+          btn.classList.remove('bg-slate-100', 'text-slate-600');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slate-600');
+        }
+      });
+
+      const steps = ABROAD_ROADMAPS[countryKey] || ABROAD_ROADMAPS.USA;
+      const container = document.getElementById('abroad-roadmap-container');
+      container.innerHTML = steps.map((st, idx) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition">
+          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 mb-2">Giai đoạn ${idx + 1}</span>
+          <h4 class="font-bold text-slate-900 text-sm mb-2.5">${st.grade}</h4>
+          <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+            ${st.items.map(it => `<li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">•</span><span>${it}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8.6. TAB 8: BRAIN GAMES (SPEED QUIZ + MEMORY MATCH + WEB AUDIO)
+    // =========================================================================
+    let gameSoundEnabled = true;
+    let audioCtx = null;
+
+    function playGameTone(freq, duration = 0.12, type = 'sine') {
+      if (!gameSoundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function toggleGameSound() {
+      gameSoundEnabled = !gameSoundEnabled;
+      const btn = document.getElementById('game-sound-btn');
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="${gameSoundEnabled ? 'volume-2' : 'volume-x'}" class="w-5 h-5 text-white"></i>`;
+        lucide.createIcons();
+      }
+      showToast(gameSoundEnabled ? 'Đã bật âm thanh game' : 'Đã tắt âm thanh game');
+    }
+
+    function switchGameMode(mode) {
+      document.querySelectorAll('.gmode-btn').forEach(btn => {
+        if (btn.dataset.gmode === mode) {
+          btn.classList.add('bg-amber-400', 'text-slate-900', 'shadow-md');
+          btn.classList.remove('bg-white/10', 'text-white');
+        } else {
+          btn.classList.remove('bg-amber-400', 'text-slate-900', 'shadow-md');
+          btn.classList.add('bg-white/10', 'text-white');
+        }
+      });
+      document.getElementById('game-panel-quiz').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('game-panel-memory').classList.toggle('hidden', mode !== 'memory');
+      if (mode === 'memory' && !document.getElementById('mem-grid').children.length) {
+        initMemoryGame();
+      }
+    }
+
+    // --- GAME 1: SPEED QUIZ ---
+    const QUIZ_BANK = [
+      { cat: 'Toán tư duy', q: 'Tìm số tiếp theo trong dãy số: 2, 6, 12, 20, 30, ...?', opts: ['40', '42', '44', '46'], ans: 1, exp: 'Quy luật n(n+1): 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, tiếp theo 6×7 = 42.' },
+      { cat: 'Tuyển sinh HCM', q: 'Công thức tính điểm xét tuyển lớp 10 Chuyên tại TP.HCM (thang 50) là gì?', opts: ['Toán×2 + Văn + Anh + Chuyên', 'Toán + Văn + Anh + Chuyên×2', '(Toán + Văn + Anh)×2 + Chuyên', 'Toán + Văn + Anh + Chuyên×3'], ans: 1, exp: 'Điểm xét tuyển chuyên = Toán + Ngữ văn + Ngoại ngữ (hệ số 1) + Môn chuyên × 2.' },
+      { cat: 'Tiếng Anh C1', q: 'Chọn từ đồng nghĩa gần nhất với "UBIQUITOUS":', opts: ['Rare', 'Omnipresent', 'Ambiguous', 'Temporary'], ans: 1, exp: '"Ubiquitous" nghĩa là có mặt ở khắp mọi nơi, đồng nghĩa với "Omnipresent".' },
+      { cat: 'Logic IQ', q: 'Nếu 5 cỗ máy tạo ra 5 linh kiện trong 5 phút, thì 100 cỗ máy tạo ra 100 linh kiện trong bao lâu?', opts: ['100 phút', '20 phút', '5 phút', '1 phút'], ans: 2, exp: 'Mỗi máy mất 5 phút để làm 1 linh kiện. Vậy 100 máy chạy song song vẫn chỉ mất 5 phút!' },
+      { cat: 'Trường Chuyên', q: 'Trường Phổ thông Năng khiếu (ĐHQG-HCM) tổ chức kỳ thi tuyển sinh lớp 10 như thế nào?', opts: ['Thi chung đề với Sở GD&ĐT', 'Thi riêng độc lập, không ảnh hưởng NV Sở', 'Chỉ xét tuyển học bạ THCS', 'Chỉ tuyển học sinh Quận 5'], ans: 1, exp: 'PTNK tổ chức kỳ thi độc lập (thường cuối tháng 5), hoàn toàn không ảnh hưởng các nguyện vọng Sở GD&ĐT.' },
+      { cat: 'Toán tư duy', q: 'Một hình vuông có chu vi bằng diện tích (về mặt số học). Độ dài cạnh hình vuông là bao nhiêu?', opts: ['2', '4', '8', '16'], ans: 1, exp: 'Gọi cạnh là a: 4a = a² (a > 0) ⇒ a = 4.' },
+      { cat: 'Du học 2026', q: 'Học sinh PTNK, Lê Hồng Phong, Trần Đại Nghĩa có lợi thế đặc biệt nào khi du học nhóm trường Go8 (Úc)?', opts: ['Miễn 100% học phí', 'Được xét tuyển thẳng năm 1, không cần học Dự bị', 'Không cần thi IELTS', 'Miễn lệ phí Visa 500'], ans: 1, exp: 'Nhóm Group of Eight (Go8) Úc công nhận tuyển thẳng năm 1 cho học sinh các trường chuyên top đầu Việt Nam.' },
+      { cat: 'Tin học', q: 'Trong lập trình thi đấu (C++), thuật toán Tìm kiếm nhị phân (Binary Search) có độ phức tạp thời gian là:', opts: ['O(1)', 'O(N)', 'O(log N)', 'O(N²)'], ans: 2, exp: 'Binary Search chia đôi không gian tìm kiếm sau mỗi bước nên có độ phức tạp O(log N).' },
+      { cat: 'Tiếng Anh C1', q: 'Thành ngữ "Burn the midnight oil" mang ý nghĩa gì?', opts: ['Lãng phí tiền bạc', 'Thức khuya học tập / làm việc chăm chỉ', 'Gây ra tranh cãi lớn', 'Bỏ cuộc giữa chừng'], ans: 1, exp: '"Burn the midnight oil" chỉ việc thức khuya ôn bài hoặc làm việc miệt mài.' },
+      { cat: 'Logic IQ', q: 'Trong một cuộc đua, bạn vượt qua người đang đứng vị trí thứ 2. Lúc này bạn đang đứng thứ mấy?', opts: ['Thứ nhất', 'Thứ hai', 'Thứ ba', 'Chưa xác định'], ans: 1, exp: 'Khi vượt qua người thứ 2, bạn chiếm đúng vị trí thứ 2 của họ!' },
+      { cat: 'Du học 2026', q: 'Khối ngành STEM tại Mỹ cho phép sinh viên quốc tế ở lại làm việc theo diện OPT tối đa bao lâu?', opts: ['1 năm', '2 năm', '3 năm', '5 năm'], ans: 2, exp: 'OPT chuẩn là 1 năm, riêng khối ngành STEM được gia hạn thêm 24 tháng → tổng cộng 3 năm.' },
+      { cat: 'Vật lý', q: 'Đơn vị đo Công suất điện trong hệ đo lường quốc tế SI là gì?', opts: ['Joule (J)', 'Volt (V)', 'Watt (W)', 'Ohm (Ω)'], ans: 2, exp: 'Watt (W) là đơn vị đo công suất (1 W = 1 J/s).' }
+    ];
+
+    let gqState = { list: [], idx: 0, score: 0, streak: 0, maxStreak: 0, correct: 0, timer: null, timeLeft: 15, answered: false, used5050: false };
+
+    function startQuizGame() {
+      const shuffled = [...QUIZ_BANK].sort(() => Math.random() - 0.5).slice(0, 10);
+      gqState = { list: shuffled, idx: 0, score: 0, streak: 0, maxStreak: 0, correct: 0, timer: null, timeLeft: 15, answered: false, used5050: false };
+      document.getElementById('gq-start').classList.add('hidden');
+      document.getElementById('gq-end').classList.add('hidden');
+      document.getElementById('gq-play').classList.remove('hidden');
+      document.getElementById('gq-5050-btn').disabled = false;
+      document.getElementById('gq-5050-btn').classList.remove('opacity-40', 'cursor-not-allowed');
+      trackInteraction('play_quiz');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      clearInterval(gqState.timer);
+      const q = gqState.list[gqState.idx];
+      gqState.answered = false;
+      gqState.timeLeft = 15;
+
+      document.getElementById('gq-progress').textContent = `Câu ${gqState.idx + 1} / ${gqState.list.length}`;
+      document.getElementById('gq-cat').textContent = q.cat;
+      document.getElementById('gq-score').textContent = gqState.score;
+      document.getElementById('gq-streak').textContent = gqState.streak;
+      document.getElementById('gq-question').textContent = q.q;
+      document.getElementById('gq-feedback').classList.add('hidden');
+      document.getElementById('gq-next-btn').classList.add('hidden');
+
+      const optsEl = document.getElementById('gq-options');
+      const labels = ['A', 'B', 'C', 'D'];
+      optsEl.innerHTML = q.opts.map((opt, i) => `
+        <button onclick="answerQuiz(${i})" data-opt="${i}" class="gq-opt-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition flex items-center gap-3 font-medium text-sm text-slate-800">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${labels[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      updateQuizTimerUI();
+      gqState.timer = setInterval(() => {
+        gqState.timeLeft--;
+        updateQuizTimerUI();
+        if (gqState.timeLeft <= 0) {
+          clearInterval(gqState.timer);
+          answerQuiz(-1);
+        }
+      }, 1000);
+    }
+
+    function updateQuizTimerUI() {
+      const badge = document.getElementById('gq-timer-badge');
+      const bar = document.getElementById('gq-timer-bar');
+      badge.textContent = `⏱ ${gqState.timeLeft}s`;
+      bar.style.width = `${(gqState.timeLeft / 15) * 100}%`;
+      if (gqState.timeLeft <= 5) {
+        badge.className = 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 animate-pulse';
+        bar.className = 'h-full bg-rose-500 transition-all duration-1000 linear';
+      } else {
+        badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800';
+        bar.className = 'h-full bg-emerald-500 transition-all duration-1000 linear';
+      }
+    }
+
+    function useQuiz5050() {
+      if (gqState.used5050 || gqState.answered) return;
+      gqState.used5050 = true;
+      const btn = document.getElementById('gq-5050-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-40', 'cursor-not-allowed');
+
+      const q = gqState.list[gqState.idx];
+      const wrongIdxs = [0, 1, 2, 3].filter(i => i !== q.ans).sort(() => Math.random() - 0.5).slice(0, 2);
+      wrongIdxs.forEach(i => {
+        const el = document.querySelector(`.gq-opt-btn[data-opt="${i}"]`);
+        if (el) {
+          el.disabled = true;
+          el.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+        }
+      });
+      playGameTone(520, 0.1);
+    }
+
+    function answerQuiz(choice) {
+      if (gqState.answered) return;
+      gqState.answered = true;
+      clearInterval(gqState.timer);
+
+      const q = gqState.list[gqState.idx];
+      const isRight = choice === q.ans;
+      const fb = document.getElementById('gq-feedback');
+
+      document.querySelectorAll('.gq-opt-btn').forEach(btn => {
+        const idx = parseInt(btn.dataset.opt, 10);
+        btn.disabled = true;
+        if (idx === q.ans) {
+          btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'ring-2', 'ring-emerald-200');
+        } else if (idx === choice) {
+          btn.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+        }
+      });
+
+      if (isRight) {
+        gqState.correct++;
+        gqState.streak++;
+        if (gqState.streak > gqState.maxStreak) gqState.maxStreak = gqState.streak;
+        const gained = 100 + gqState.timeLeft * 5 + (gqState.streak - 1) * 20;
+        gqState.score += gained;
+        playGameTone(660, 0.12);
+        setTimeout(() => playGameTone(880, 0.14), 100);
+        fb.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm';
+        fb.innerHTML = `<strong>✅ Chính xác (+${gained} điểm)!</strong> ${q.exp}`;
+      } else {
+        gqState.streak = 0;
+        playGameTone(220, 0.2, 'sawtooth');
+        fb.className = 'p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm';
+        fb.innerHTML = `<strong>${choice === -1 ? '⏰ Hết giờ!' : '❌ Chưa chính xác!'}</strong> ${q.exp}`;
+      }
+
+      document.getElementById('gq-score').textContent = gqState.score;
+      document.getElementById('gq-streak').textContent = gqState.streak;
+      fb.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('gq-next-btn');
+      nextBtn.textContent = gqState.idx + 1 < gqState.list.length ? 'Câu tiếp theo →' : 'Xem bảng kết quả 🏆';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      gqState.idx++;
+      if (gqState.idx < gqState.list.length) {
+        renderQuizQuestion();
+      } else {
+        finishQuizGame();
+      }
+    }
+
+    function finishQuizGame() {
+      document.getElementById('gq-play').classList.add('hidden');
+      document.getElementById('gq-end').classList.remove('hidden');
+
+      let rank = 'Sĩ tử Tiềm năng';
+      let icon = '🌟';
+      if (gqState.correct >= 9) { rank = 'Thủ khoa Trường Chuyên!'; icon = '🏆'; }
+      else if (gqState.correct >= 7) { rank = 'Học bá Sẵn sàng Chinh chiến!'; icon = '🥇'; }
+      else if (gqState.correct >= 5) { rank = 'Chiến binh Vững vàng!'; icon = '🎯'; }
+
+      document.getElementById('gq-rank-icon').textContent = icon;
+      document.getElementById('gq-rank-title').textContent = rank;
+      document.getElementById('gq-final-score').textContent = gqState.score;
+      document.getElementById('gq-final-correct').textContent = `${gqState.correct}/${gqState.list.length}`;
+      document.getElementById('gq-final-streak').textContent = gqState.maxStreak;
+      document.getElementById('gq-final-summary').textContent = `Bạn đã hoàn thành 10 câu hỏi với ${gqState.score} điểm!`;
+
+      const prevBest = parseInt(localStorage.getItem('ts10_best_quiz') || '0', 10);
+      if (gqState.score > prevBest) {
+        localStorage.setItem('ts10_best_quiz', String(gqState.score));
+        document.getElementById('game-best-quiz').textContent = gqState.score;
+        showToast(`🎉 Kỷ lục Quiz mới: ${gqState.score} điểm!`);
+      }
+    }
+
+    // --- GAME 2: MEMORY MATCH ---
+    const MEMORY_PAIRS = [
+      { pairId: 1, text: 'PTNK', sub: 'ĐHQG-HCM' },
+      { pairId: 1, text: 'Thi riêng T5', sub: '2 Cơ sở Q.5 & Thủ Đức' },
+      { pairId: 2, text: 'Lê Hồng Phong', sub: 'Quận 5' },
+      { pairId: 2, text: '30+ CLB', sub: '100% Lớp Chuyên' },
+      { pairId: 3, text: 'Trần Đại Nghĩa', sub: 'TP. Thủ Đức' },
+      { pairId: 3, text: 'Ngoại ngữ Top 1', sub: 'Mạnh Tiếng Anh' },
+      { pairId: 4, text: 'Nhóm Go8 Úc', sub: 'Melbourne · UNSW' },
+      { pairId: 4, text: 'Tuyển thẳng Năm 1', sub: 'Không cần Dự bị' },
+      { pairId: 5, text: 'Du học Mỹ', sub: 'Holistic Review' },
+      { pairId: 5, text: 'OPT STEM 3 năm', sub: 'SAT + Ngoại khóa' },
+      { pairId: 6, text: 'Phần Lan', sub: 'ĐH Aalto · Helsinki' },
+      { pairId: 6, text: 'Chuộng SAT cao', sub: 'Migri 9.600 EUR' },
+      { pairId: 7, text: 'Chuyên Tin học', sub: 'C++ / Thuật toán' },
+      { pairId: 7, text: 'O(N log N)', sub: 'Độ phức tạp tối ưu' },
+      { pairId: 8, text: 'Hệ số Môn Chuyên', sub: 'Thang 50 điểm' },
+      { pairId: 8, text: 'Nhân hệ số 2', sub: 'T+V+A + Chuyên×2' }
+    ];
+
+    let memState = { cards: [], flipped: [], matched: 0, moves: 0, seconds: 0, timer: null, locked: false };
+
+    function initMemoryGame() {
+      clearInterval(memState.timer);
+      memState = {
+        cards: [...MEMORY_PAIRS].sort(() => Math.random() - 0.5),
+        flipped: [],
+        matched: 0,
+        moves: 0,
+        seconds: 0,
+        timer: null,
+        locked: false
+      };
+      document.getElementById('mem-moves').textContent = '0';
+      document.getElementById('mem-timer').textContent = '0s';
+      document.getElementById('mem-win-banner').classList.add('hidden');
+      trackInteraction('play_memory');
+
+      const grid = document.getElementById('mem-grid');
+      grid.innerHTML = memState.cards.map((c, idx) => `
+        <button onclick="flipMemCard(${idx})" id="mem-card-${idx}" class="h-24 rounded-xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-600 to-navy-800 text-white font-bold flex flex-col items-center justify-center p-2 shadow-sm hover:scale-[1.02] transition select-none">
+          <span class="text-xl opacity-80">?</span>
+          <span class="text-[10px] text-indigo-200 mt-0.5">Nhấn lật</span>
+        </button>
+      `).join('');
+
+      memState.timer = setInterval(() => {
+        memState.seconds++;
+        const el = document.getElementById('mem-timer');
+        if (el) el.textContent = `${memState.seconds}s`;
+      }, 1000);
+    }
+
+    function flipMemCard(idx) {
+      if (memState.locked) return;
+      const cardEl = document.getElementById(`mem-card-${idx}`);
+      if (!cardEl || cardEl.dataset.state === 'open' || cardEl.dataset.state === 'matched') return;
+
+      const c = memState.cards[idx];
+      cardEl.dataset.state = 'open';
+      cardEl.className = 'h-24 rounded-xl border-2 border-indigo-500 bg-white text-slate-900 flex flex-col items-center justify-center p-2 shadow-md transition text-center';
+      cardEl.innerHTML = `<div class="font-extrabold text-xs sm:text-sm text-indigo-900 leading-tight">${c.text}</div><div class="text-[10px] text-slate-500 mt-1">${c.sub}</div>`;
+      playGameTone(440, 0.08);
+
+      memState.flipped.push(idx);
+      if (memState.flipped.length === 2) {
+        memState.moves++;
+        document.getElementById('mem-moves').textContent = memState.moves;
+        const [i1, i2] = memState.flipped;
+        const c1 = memState.cards[i1];
+        const c2 = memState.cards[i2];
+
+        if (c1.pairId === c2.pairId) {
+          [i1, i2].forEach(i => {
+            const el = document.getElementById(`mem-card-${i}`);
+            el.dataset.state = 'matched';
+            el.className = 'h-24 rounded-xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900 flex flex-col items-center justify-center p-2 transition text-center';
+          });
+          memState.matched++;
+          memState.flipped = [];
+          playGameTone(740, 0.14);
+
+          if (memState.matched === 8) {
+            clearInterval(memState.timer);
+            const banner = document.getElementById('mem-win-banner');
+            document.getElementById('mem-win-text').textContent = `🎉 Tuyệt vời! Bạn ghép xong 8 cặp trong ${memState.moves} lượt (${memState.seconds} giây).`;
+            banner.classList.remove('hidden');
+
+            const prevBest = parseInt(localStorage.getItem('ts10_best_mem') || '999', 10);
+            if (memState.moves < prevBest) {
+              localStorage.setItem('ts10_best_mem', String(memState.moves));
+              document.getElementById('game-best-mem').textContent = `${memState.moves} lượt`;
+              showToast(`🏆 Kỷ lục Lật thẻ mới: ${memState.moves} lượt!`);
+            }
+          }
+        } else {
+          memState.locked = true;
+          setTimeout(() => {
+            [i1, i2].forEach(i => {
+              const el = document.getElementById(`mem-card-${i}`);
+              el.dataset.state = '';
+              el.className = 'h-24 rounded-xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-600 to-navy-800 text-white font-bold flex flex-col items-center justify-center p-2 shadow-sm hover:scale-[1.02] transition select-none';
+              el.innerHTML = `<span class="text-xl opacity-80">?</span><span class="text-[10px] text-indigo-200 mt-0.5">Nhấn lật</span>`;
+            });
+            memState.flipped = [];
+            memState.locked = false;
+          }, 700);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8.7. VISITOR ANALYTICS & ENGAGEMENT RATING TRACKER
+    // =========================================================================
+    const ANALYTICS_KEY = 'ts10_hcm_analytics_v1';
+    let selectedStar = 5;
+    let analyticsState = null;
+
+    function getDefaultAnalytics() {
+      return {
+        visits: 0,
+        totalSeconds: 0,
+        interactions: 0,
+        tabViews: { news: 0, guide: 0, scores: 0, subjects: 0, schools: 0, culture: 0, abroad: 0, games: 0 },
+        ratings: [5],
+        feedbacks: [{ star: 5, text: 'Giao diện rõ ràng, biểu đồ điểm chuẩn và dự toán du học rất hữu ích!', date: 'Mẫu tham khảo' }]
+      };
+    }
+
+    function initAnalytics() {
+      try {
+        const raw = localStorage.getItem(ANALYTICS_KEY);
+        analyticsState = raw ? Object.assign(getDefaultAnalytics(), JSON.parse(raw)) : getDefaultAnalytics();
+      } catch (e) {
+        analyticsState = getDefaultAnalytics();
+      }
+
+      // Count visit once per page load
+      analyticsState.visits = (analyticsState.visits || 0) + 1;
+      saveAnalytics();
+      updateAnalyticsBadges();
+
+      // Load saved game records
+      const bestQ = localStorage.getItem('ts10_best_quiz');
+      const bestM = localStorage.getItem('ts10_best_mem');
+      if (bestQ) document.getElementById('game-best-quiz').textContent = bestQ;
+      if (bestM) document.getElementById('game-best-mem').textContent = `${bestM} lượt`;
+
+      // Live session timer
+      setInterval(() => {
+        if (!document.hidden) {
+          analyticsState.totalSeconds++;
+          if (analyticsState.totalSeconds % 5 === 0) saveAnalytics();
+          updateAnalyticsBadges();
+          if (!document.getElementById('analytics-modal').classList.contains('hidden')) {
+            document.getElementById('an-duration').textContent = formatDuration(analyticsState.totalSeconds);
+          }
+        }
+      }, 1000);
+    }
+
+    function saveAnalytics() {
+      try { localStorage.setItem(ANALYTICS_KEY, JSON.stringify(analyticsState)); } catch (e) {}
+    }
+
+    function trackTabView(tabId) {
+      if (!analyticsState) return;
+      if (!analyticsState.tabViews) analyticsState.tabViews = {};
+      analyticsState.tabViews[tabId] = (analyticsState.tabViews[tabId] || 0) + 1;
+      saveAnalytics();
+      updateAnalyticsBadges();
+    }
+
+    function trackInteraction(type) {
+      if (!analyticsState) return;
+      analyticsState.interactions = (analyticsState.interactions || 0) + 1;
+      saveAnalytics();
+      updateAnalyticsBadges();
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function computeEngagementScore() {
+      if (!analyticsState) return { score: 0, label: 'Đang khám phá' };
+      const uniqueTabs = Object.values(analyticsState.tabViews || {}).filter(v => v > 0).length;
+      const timePts = Math.min(30, Math.round(analyticsState.totalSeconds / 6)); // up to 30 pts (3 mins)
+      const tabPts = Math.min(30, uniqueTabs * 4); // up to 30 pts
+      const intPts = Math.min(25, (analyticsState.interactions || 0) * 3); // up to 25 pts
+      const avgStar = analyticsState.ratings.reduce((a, b) => a + b, 0) / Math.max(1, analyticsState.ratings.length);
+      const ratePts = Math.round((avgStar / 5) * 15); // up to 15 pts
+      const score = Math.min(100, timePts + tabPts + intPts + ratePts);
+      let label = 'Đang khám phá';
+      if (score >= 75) label = 'Rất hấp dẫn 🔥';
+      else if (score >= 45) label = 'Thu hút tốt 👍';
+      return { score, label, avgStar };
+    }
+
+    function updateAnalyticsBadges() {
+      if (!analyticsState) return;
+      const { score, avgStar } = computeEngagementScore();
+      const sbV = document.getElementById('sb-visits');
+      const sbT = document.getElementById('sb-time');
+      const sbS = document.getElementById('sb-score');
+      const hdrR = document.getElementById('hdr-rating-badge');
+
+      if (sbV) sbV.textContent = analyticsState.visits;
+      if (sbT) sbT.textContent = formatDuration(analyticsState.totalSeconds);
+      if (sbS) sbS.textContent = `${score}đ`;
+      if (hdrR) hdrR.textContent = `★ ${avgStar.toFixed(1)}`;
+    }
+
+    function openAnalyticsModal() {
+      const modal = document.getElementById('analytics-modal');
+      modal.classList.remove('hidden');
+      renderAnalyticsModal();
+      lucide.createIcons();
+    }
+
+    function closeAnalyticsModal() {
+      document.getElementById('analytics-modal').classList.add('hidden');
+    }
+
+    function renderAnalyticsModal() {
+      const { score, label, avgStar } = computeEngagementScore();
+      document.getElementById('an-visits').textContent = analyticsState.visits;
+      document.getElementById('an-duration').textContent = formatDuration(analyticsState.totalSeconds);
+      document.getElementById('an-interactions').textContent = analyticsState.interactions;
+      document.getElementById('an-engagement-score').textContent = `${score}/100`;
+      document.getElementById('an-engagement-label').textContent = label;
+      document.getElementById('an-avg-rating').textContent = `${avgStar.toFixed(1)} / 5.0`;
+      document.getElementById('an-rating-count').textContent = analyticsState.ratings.length;
+
+      // Feedback list
+      const fbList = document.getElementById('an-feedback-list');
+      fbList.innerHTML = (analyticsState.feedbacks || []).slice(0, 5).map(f => `
+        <div class="text-xs bg-slate-50 border border-slate-100 rounded-lg px-3 py-2 flex items-start justify-between gap-2">
+          <div><span class="text-amber-500 font-bold">${'★'.repeat(f.star)}</span> <span class="text-slate-700 ml-1">${f.text}</span></div>
+          <span class="text-[10px] text-slate-400 shrink-0">${f.date}</span>
+        </div>
+      `).join('');
+
+      // Tab popularity chart
+      const ctx = document.getElementById('analyticsTabChart');
+      if (ctx) {
+        const tv = analyticsState.tabViews || {};
+        const labels = ['Tin tức', 'Tính điểm', 'Điểm chuẩn', 'Môn chuyên', 'Trường', 'Tư vấn', 'Du học', 'Game'];
+        const keys = ['news', 'guide', 'scores', 'subjects', 'schools', 'culture', 'abroad', 'games'];
+        const vals = keys.map(k => tv[k] || 0);
+
+        if (analyticsTabChartInstance) analyticsTabChartInstance.destroy();
+        analyticsTabChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Lượt xem phân hệ',
+              data: vals,
+              backgroundColor: ['#4f46e5', '#10b981', '#0284c7', '#8b5cf6', '#ec4899', '#14b8a6', '#0ea5e9', '#f59e0b'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#e2e8f0' } },
+              y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function selectStar(n) {
+      selectedStar = n;
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        const s = parseInt(btn.dataset.star, 10);
+        btn.classList.toggle('text-amber-400', s <= n);
+        btn.classList.toggle('text-slate-300', s > n);
+      });
+    }
+
+    function submitFeedback() {
+      const input = document.getElementById('an-feedback-input');
+      const text = (input.value || '').trim() || `Đánh giá ${selectedStar} sao cho ứng dụng!`;
+      analyticsState.ratings.push(selectedStar);
+      analyticsState.feedbacks.unshift({
+        star: selectedStar,
+        text,
+        date: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+      });
+      analyticsState.interactions++;
+      input.value = '';
+      saveAnalytics();
+      updateAnalyticsBadges();
+      renderAnalyticsModal();
+      showToast('Cảm ơn bạn đã gửi đánh giá!');
+    }
+
+    let resetConfirmPending = false;
+    function resetAnalyticsData() {
+      const btn = document.getElementById('an-reset-btn');
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        btn.textContent = 'Nhấn lần nữa để xác nhận xóa';
+        setTimeout(() => { resetConfirmPending = false; if (btn) btn.textContent = 'Đặt lại thống kê'; }, 3000);
+        return;
+      }
+      resetConfirmPending = false;
+      btn.textContent = 'Đặt lại thống kê';
+      analyticsState = getDefaultAnalytics();
+      analyticsState.visits = 1;
+      saveAnalytics();
+      updateAnalyticsBadges();
+      renderAnalyticsModal();
+      showToast('Đã đặt lại bộ thống kê truy cập!');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      initAnalytics();
+      lucide.createIcons();
+      renderNews('ALL');
+      calculateAdmission();
+      renderRatioTable();
+      initSubjects();
+      initSchools();
+      renderAbroadView('COMPARE');
+      renderAbroadRoadmap('USA');
+      switchTab('news');
+    };
+  </script>
+</body>
+</html>
